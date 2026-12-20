@@ -6,8 +6,9 @@
   var projectsTimer = null;
 
   var OPEN_DELAYS = {
-    "projects-heading": 0,
-    "project-card": 65,
+    lead: 0,
+    "projects-heading": 40,
+    "project-card": 90,
     footer: 320,
   };
 

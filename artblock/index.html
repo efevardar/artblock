@@ -6,10 +6,13 @@
     <title>Art Block — Consistency for your art habits</title>
     <meta
       name="description"
-      content="With Art Block, build healthy art habits and track your consistent growth. Log pursuits, sessions, and notes in one place."
+      content="Make time to draw with Art Block. Plan your week, focus with a session timer and drawing references, and keep a diary of your art practice. Coming soon on iOS and Android."
     />
+    <meta name="theme-color" content="#e8e6dd" />
     <link rel="canonical" href="https://www.vardarstudio.com/artblock/" />
-    <link rel="stylesheet" href="../css/main.css?v=4" />
+    <link rel="icon" href="../images/ArtBlock_Icon_96.webp" type="image/webp" />
+    <link rel="apple-touch-icon" href="../images/AppIcon.png" />
+    <link rel="stylesheet" href="../css/main.css?v=20" />
     <script>
       (function () {
         if (/\/index\.html$/i.test(location.pathname)) {
@@ -55,29 +58,12 @@
     </script>
   </head>
   <body
-    class="home artblock"
+    class="home artblock artblock-tour"
     data-draw-stroke="rgba(26, 28, 30, 0.48)"
   >
+    <a class="ab-skip" href="#main">Skip to content</a>
     <div class="artblock-scenery" aria-hidden="true">
       <div class="artblock-scenery__tile"></div>
-      <img class="artblock-scenery__mess artblock-scenery__mess--1" src="../images/mess_1.png" alt="" width="654" height="630" decoding="async" />
-      <img class="artblock-scenery__mess artblock-scenery__mess--2" src="../images/mess_2.png" alt="" width="654" height="630" decoding="async" />
-      <img class="artblock-scenery__mess artblock-scenery__mess--3" src="../images/mess_2.png" alt="" width="654" height="630" decoding="async" />
-      <img class="artblock-scenery__mess artblock-scenery__mess--4" src="../images/mess_2.png" alt="" width="654" height="630" decoding="async" />
-      <img class="artblock-scenery__mess artblock-scenery__mess--5" src="../images/mess_2.png" alt="" width="654" height="630" decoding="async" />
-      <img class="artblock-scenery__prop artblock-scenery__prop--slot-1" src="../images/Props/pencil_3.png" alt="" width="298" height="411" decoding="async" />
-      <img class="artblock-scenery__prop artblock-scenery__prop--slot-2" src="../images/Props/trash.png" alt="" width="183" height="150" decoding="async" />
-      <img class="artblock-scenery__prop artblock-scenery__prop--slot-3" src="../images/Props/stump_1.png" alt="" width="223" height="401" decoding="async" />
-      <img class="artblock-scenery__prop artblock-scenery__prop--slot-4" src="../images/Props/pencil_1.png" alt="" width="116" height="251" decoding="async" />
-      <img class="artblock-scenery__prop artblock-scenery__prop--slot-5" src="../images/Props/pen_2.png" alt="" width="285" height="375" decoding="async" />
-      <img class="artblock-scenery__prop artblock-scenery__prop--slot-6" src="../images/Props/charcoal_1.png" alt="" width="184" height="221" decoding="async" />
-      <img class="artblock-scenery__prop artblock-scenery__prop--slot-7" src="../images/Props/mechpencil.png" alt="" width="158" height="477" decoding="async" />
-      <img class="artblock-scenery__prop artblock-scenery__prop--slot-9" src="../images/Props/eraser_1.png" alt="" width="212" height="206" decoding="async" />
-      <img class="artblock-scenery__prop artblock-scenery__prop--slot-10" src="../images/Props/pencil_5.png" alt="" width="163" height="245" decoding="async" />
-      <img class="artblock-scenery__prop artblock-scenery__prop--slot-13" src="../images/Props/trash.png" alt="" width="183" height="150" decoding="async" />
-      <img class="artblock-scenery__prop artblock-scenery__prop--slot-14" src="../images/Props/charcoal_2.png" alt="" width="241" height="361" decoding="async" />
-      <img class="artblock-scenery__prop artblock-scenery__prop--slot-15" src="../images/Props/stump_1.png" alt="" width="223" height="401" decoding="async" />
-      <img class="artblock-scenery__prop artblock-scenery__prop--slot-16" src="../images/Props/trash.png" alt="" width="183" height="150" decoding="async" />
     </div>
     <canvas
       class="studio-draw-canvas"
@@ -86,370 +72,202 @@
       height="1"
     ></canvas>
     <header class="ab-topbar">
-      <a href="../" class="ab-meta ab-topbar-link"
-        ><span class="ab-mark" aria-hidden="true">✦</span> Vardar Studio</a
-      >
+      <a href="./" class="ab-topbar-brand" aria-label="Art Block home">
+        <img
+          src="../images/ArtBlock_Icon_96.webp"
+          alt=""
+          class="ab-topbar-icon"
+          width="36"
+          height="36"
+          decoding="async"
+        />
+        <span class="ab-topbar-wordmark">Art Block</span>
+      </a>
+      <nav class="ab-topbar-nav" aria-label="Page">
+        <a href="#practice">Tour</a>
+        <a href="#story">Story</a>
+        <a href="../" class="ab-meta ab-topbar-link"
+          ><span class="ab-mark" aria-hidden="true">✦</span> Vardar Studio</a
+        >
+      </nav>
     </header>
-    <main class="ab-main">
-      <div class="ab-wrap">
-        <section class="ab-hero ab-reveal" aria-label="Art Block">
-          <div class="ab-hero-grid">
-            <div class="ab-hero-copy">
-              <h1 class="hero-title">
-                <span class="hero-brand-lockup">
-                  <img
-                    src="../images/AppIcon.png"
-                    alt=""
-                    class="app-icon"
-                    width="72"
-                    height="72"
-                  />
-                  <span class="hero-logotype-slot">
-                    <img
-                      src="../images/Logotype.png"
-                      alt="Art Block"
-                      class="logotype-title"
-                    />
-                  </span>
-                </span>
-              </h1>
-              <p class="ab-display">
-                Great Art <em>takes</em> Great&nbsp;Habits.
-              </p>
-              <p class="ab-tagline">
-                Develop your artistic self through healthy habits and creative
-                consistency.
-              </p>
-              <div class="cta-row ab-cta">
-                <button
-                  type="button"
-                  class="btn-primary btn-primary--soon btn-primary--hover-soon"
-                  aria-label="Download on iOS, coming soon"
-                  title="Coming soon"
-                >
-                  <span class="btn-soon-face">
-                    <span class="btn-soon-default">Download on iOS</span>
-                    <span class="btn-soon-hover" aria-hidden="true"
-                      >Coming soon</span
-                    >
-                  </span>
-                </button>
-                <button
-                  type="button"
-                  class="btn-primary btn-ghost btn-primary--soon btn-primary--hover-soon"
-                  aria-label="Download on Android, coming soon"
-                  title="Coming soon"
-                >
-                  <span class="btn-soon-face">
-                    <span class="btn-soon-default">Download on Android</span>
-                    <span class="btn-soon-hover" aria-hidden="true"
-                      >Coming soon</span
-                    >
-                  </span>
-                </button>
-              </div>
-            </div>
-            <div class="ab-hero-visual">
+    <main id="main" class="ab-main">
+      <div class="ab-wrap ab-walkthrough" data-walkthrough>
+        <section class="ab-hero" data-chapter="logo" aria-label="Art Block">
+          <div class="ab-desk-plane" aria-hidden="true">
+            <img class="ab-desk-art ab-desk-mark ab-desk-art--hero-rub" src="../images/mess_2.png" alt="" width="654" height="630" decoding="async" />
+            <img class="ab-desk-art ab-desk-prop ab-desk-art--charcoal" src="../images/Props/charcoal_1.png" alt="" width="184" height="221" decoding="async" />
+            <img class="ab-desk-art ab-desk-prop ab-desk-art--hero-shavings" src="../images/Props/trash.png" alt="" width="183" height="150" decoding="async" />
+            <img class="ab-desk-art ab-desk-prop ab-desk-art--hero-stump" src="../images/Props/stump_1.png" alt="" width="223" height="401" decoding="async" />
+            <img class="ab-desk-art ab-desk-prop ab-desk-art--pastels" src="../images/Props/charcoal_2.png" alt="" width="241" height="361" decoding="async" />
+            <img class="ab-desk-art ab-desk-prop ab-desk-art--hero-pencil" src="../images/Props/pencil_3.png" alt="" width="298" height="411" decoding="async" />
+          </div>
+          <div class="ab-hero-copy">
+            <p class="ab-kicker">A practice companion for artists</p>
+            <h1 class="ab-display">
+              Great <span>art</span> <em>takes</em> great <span>habits</span>.
+            </h1>
+            <p class="ab-tagline">
+              Make time to draw. Plan your week, stay focused while you work,
+              and see your practice build over time.
+            </p>
+            <a class="ab-explore" href="#practice">
+              See how it works <span aria-hidden="true">↓</span>
+            </a>
+            <p class="ab-hero-note">Coming soon on iOS and Android.</p>
+          </div>
+        </section>
+        <div class="ab-device-rail">
+          <div class="ab-device-pin">
               <div
-                class="phone-mockup"
+                class="phone-mockup ab-story-device"
                 data-phone-mockup
-                aria-roledescription="carousel"
-                aria-label="Art Block app screenshots. Swipe or use the arrows and dots to move between slides."
+                role="group"
+                aria-label="Art Block screenshots"
               >
-                <div class="phone-mockup-body">
+                <div class="phone-mockup-body" data-preview-screen>
                   <div class="phone-mockup-screen">
-                    <div
-                      class="phone-carousel-track"
-                      id="phone-carousel-track"
-                      tabindex="0"
-                    >
-                      <figure class="phone-carousel-slide">
+                    <div class="ab-screen-stack" id="ab-tour-screens">
+                      <figure class="ab-screen is-current" data-screen="logo">
                         <img
-                          src="../images/ArtBlock_Screenshot_1.PNG"
-                          alt="Art Block app: screenshot 1 of 9"
-                          width="390"
-                          height="844"
-                          loading="lazy"
+                          src="../images/ArtBlock_Tour_Logo.webp"
+                          alt="Art Block logo on textured paper"
+                          width="720"
+                          height="1558"
+                          fetchpriority="high"
                           decoding="async"
                         />
                       </figure>
-                      <figure class="phone-carousel-slide">
+                      <figure class="ab-screen" data-screen="today" aria-hidden="true">
                         <img
-                          src="../images/ArtBlock_Screenshot_2.PNG"
-                          alt="Art Block app: screenshot 2 of 9"
-                          width="390"
-                          height="844"
-                          loading="lazy"
+                          data-src="../images/ArtBlock_Tour_Today.webp"
+                          alt="Art Block Today screen with the week strip, Events Near Me, and a Figure Drawing practice"
+                          width="720"
+                          height="1561"
                           decoding="async"
                         />
                       </figure>
-                      <figure class="phone-carousel-slide">
+                      <figure class="ab-screen" data-screen="timer" aria-hidden="true">
                         <img
-                          src="../images/ArtBlock_Screenshot_3.PNG"
-                          alt="Art Block app: screenshot 3 of 9"
-                          width="390"
-                          height="844"
-                          loading="lazy"
+                          data-src="../images/ArtBlock_Tour_Timer.webp"
+                          alt="Art Block in-session timer with focus mode active"
+                          width="720"
+                          height="1561"
                           decoding="async"
                         />
                       </figure>
-                      <figure class="phone-carousel-slide">
+                      <figure class="ab-screen" data-screen="references" aria-hidden="true">
+                        <img data-src="../images/ArtBlock_Tour_References.webp" alt="The figure drawing pose reference in a running session" width="720" height="1561" decoding="async" />
+                      </figure>
+                      <figure class="ab-screen" data-screen="3d" aria-hidden="true">
+                        <img data-src="../images/ArtBlock_Tour_3D.webp" alt="A 3D skull reference with lighting controls" width="720" height="1561" decoding="async" />
+                      </figure>
+                      <figure class="ab-screen" data-screen="profile" aria-hidden="true">
                         <img
-                          src="../images/ArtBlock_Screenshot_4.PNG"
-                          alt="Art Block app: screenshot 4 of 9"
-                          width="390"
-                          height="844"
-                          loading="lazy"
+                          data-src="../images/ArtBlock_Tour_Profile.webp"
+                          alt="Art Block profile diary of figure drawings"
+                          width="720"
+                          height="1561"
                           decoding="async"
                         />
                       </figure>
-                      <figure class="phone-carousel-slide">
-                        <img
-                          src="../images/ArtBlock_Screenshot_5.PNG"
-                          alt="Art Block app: screenshot 5 of 9"
-                          width="390"
-                          height="844"
-                          loading="lazy"
-                          decoding="async"
-                        />
+                      <figure class="ab-screen" data-screen="streak" aria-hidden="true">
+                        <img data-src="../images/ArtBlock_Tour_Streak.webp" alt="The Art Block six-week streak celebration" width="720" height="1561" decoding="async" />
                       </figure>
-                      <figure class="phone-carousel-slide">
-                        <img
-                          src="../images/ArtBlock_Screenshot_6.PNG"
-                          alt="Art Block app: screenshot 6 of 9"
-                          width="390"
-                          height="844"
-                          loading="lazy"
-                          decoding="async"
-                        />
+                      <figure class="ab-screen" data-screen="stats" aria-hidden="true">
+                        <img data-src="../images/ArtBlock_Tour_Stats.webp" alt="Art Block Pro statistics by medium and discipline" width="720" height="1561" decoding="async" />
                       </figure>
-                      <figure class="phone-carousel-slide">
-                        <img
-                          src="../images/ArtBlock_Screenshot_7.PNG"
-                          alt="Art Block app: screenshot 7 of 9"
-                          width="390"
-                          height="844"
-                          loading="lazy"
-                          decoding="async"
-                        />
-                      </figure>
-                      <figure class="phone-carousel-slide">
-                        <img
-                          src="../images/ArtBlock_Screenshot_8.PNG"
-                          alt="Art Block app: screenshot 8 of 9"
-                          width="390"
-                          height="844"
-                          loading="lazy"
-                          decoding="async"
-                        />
-                      </figure>
-                      <figure class="phone-carousel-slide">
-                        <img
-                          src="../images/ArtBlock_Screenshot_9.PNG"
-                          alt="Art Block app: screenshot 9 of 9"
-                          width="390"
-                          height="844"
-                          loading="lazy"
-                          decoding="async"
-                        />
+                      <figure class="ab-screen" data-screen="events" aria-hidden="true">
+                        <img data-src="../images/ArtBlock_Tour_Events.webp" alt="Events Near Me map and details for a local figure drawing session" width="720" height="1561" decoding="async" />
                       </figure>
                     </div>
                   </div>
-                  <img
-                    class="phone-mockup-device"
-                    src="../images/iphone.webp"
-                    alt=""
-                    width="866"
-                    height="1730"
-                    decoding="async"
-                    loading="lazy"
-                  />
                 </div>
-                <div class="phone-carousel-controls">
-                  <button
-                    type="button"
-                    class="phone-carousel-arrow phone-carousel-arrow--prev"
-                    aria-label="Previous screenshot"
-                    disabled
-                  >
-                    <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
-                      <path
-                        d="M11.25 3.75 6 9l5.25 5.25"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="1.75"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                      />
-                    </svg>
-                  </button>
-                  <div class="phone-carousel-dots" role="tablist" aria-label="Screenshot">
-                  <button
-                    type="button"
-                    class="phone-carousel-dot is-active"
-                    role="tab"
-                    aria-selected="true"
-                    aria-controls="phone-carousel-track"
-                    data-slide="0"
-                    aria-label="Show screenshot 1 of 9"
-                  ></button>
-                  <button
-                    type="button"
-                    class="phone-carousel-dot"
-                    role="tab"
-                    aria-selected="false"
-                    aria-controls="phone-carousel-track"
-                    data-slide="1"
-                    aria-label="Show screenshot 2 of 9"
-                  ></button>
-                  <button
-                    type="button"
-                    class="phone-carousel-dot"
-                    role="tab"
-                    aria-selected="false"
-                    aria-controls="phone-carousel-track"
-                    data-slide="2"
-                    aria-label="Show screenshot 3 of 9"
-                  ></button>
-                  <button
-                    type="button"
-                    class="phone-carousel-dot"
-                    role="tab"
-                    aria-selected="false"
-                    aria-controls="phone-carousel-track"
-                    data-slide="3"
-                    aria-label="Show screenshot 4 of 9"
-                  ></button>
-                  <button
-                    type="button"
-                    class="phone-carousel-dot"
-                    role="tab"
-                    aria-selected="false"
-                    aria-controls="phone-carousel-track"
-                    data-slide="4"
-                    aria-label="Show screenshot 5 of 9"
-                  ></button>
-                  <button
-                    type="button"
-                    class="phone-carousel-dot"
-                    role="tab"
-                    aria-selected="false"
-                    aria-controls="phone-carousel-track"
-                    data-slide="5"
-                    aria-label="Show screenshot 6 of 9"
-                  ></button>
-                  <button
-                    type="button"
-                    class="phone-carousel-dot"
-                    role="tab"
-                    aria-selected="false"
-                    aria-controls="phone-carousel-track"
-                    data-slide="6"
-                    aria-label="Show screenshot 7 of 9"
-                  ></button>
-                  <button
-                    type="button"
-                    class="phone-carousel-dot"
-                    role="tab"
-                    aria-selected="false"
-                    aria-controls="phone-carousel-track"
-                    data-slide="7"
-                    aria-label="Show screenshot 8 of 9"
-                  ></button>
-                  <button
-                    type="button"
-                    class="phone-carousel-dot"
-                    role="tab"
-                    aria-selected="false"
-                    aria-controls="phone-carousel-track"
-                    data-slide="8"
-                    aria-label="Show screenshot 9 of 9"
-                  ></button>
-                  </div>
-                  <button
-                    type="button"
-                    class="phone-carousel-arrow phone-carousel-arrow--next"
-                    aria-label="Next screenshot"
-                  >
-                    <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
-                      <path
-                        d="m6.75 3.75 5.25 5.25L6.75 14.25"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="1.75"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                      />
-                    </svg>
-                  </button>
-                </div>
+                <p class="ab-screen-status" role="status" data-screen-status></p>
+              </div>
+          </div>
+        </div>
+
+        <div class="ab-practice" aria-label="Art Block app tour" role="region">
+          <section class="ab-chapter" id="practice" data-chapter="today" aria-labelledby="ab-plan-title">
+            <div class="ab-desk-plane" aria-hidden="true">
+              <img class="ab-desk-art ab-desk-prop ab-desk-art--plan-pencil" src="../images/Props/pencil_5.png" alt="" width="163" height="245" loading="lazy" decoding="async" />
+              <img class="ab-desk-art ab-desk-prop ab-desk-art--plan-shavings" src="../images/Props/trash.png" alt="" width="183" height="150" loading="lazy" decoding="async" />
+              <img class="ab-desk-art ab-desk-mark ab-desk-art--plan-rub" src="../images/mess_1.png" alt="" width="654" height="630" loading="lazy" decoding="async" />
+            </div>
+            <div class="ab-chapter-copy">
+              <p class="ab-kicker">Plan</p>
+              <h2 id="ab-plan-title">Plan your week.</h2>
+              <p>Pick a day for figure drawing and make it a recurring practice. When the day comes, your session is ready to start.</p>
+            </div>
+            <figure class="ab-chapter-visual">
+              <img src="../images/ArtBlock_Tour_Today.webp" alt="The weekly plan with an upcoming Figure Drawing practice" width="720" height="1561" loading="lazy" decoding="async" />
+            </figure>
+          </section>
+          <section class="ab-chapter" id="draw" data-chapter="timer" aria-labelledby="ab-draw-title">
+            <div class="ab-desk-plane" aria-hidden="true">
+              <img class="ab-desk-art ab-desk-prop ab-desk-art--mechanical" src="../images/Props/mechpencil.png" alt="" width="158" height="477" loading="lazy" decoding="async" />
+              <img class="ab-desk-art ab-desk-prop ab-desk-art--draw-stump" src="../images/Props/stump_1.png" alt="" width="223" height="401" loading="lazy" decoding="async" />
+              <img class="ab-desk-art ab-desk-prop ab-desk-art--eraser" src="../images/Props/eraser_1.png" alt="" width="212" height="206" loading="lazy" decoding="async" />
+            </div>
+            <div class="ab-chapter-copy">
+              <p class="ab-kicker">Draw</p>
+              <h2 id="ab-draw-title">Sit down and draw.</h2>
+              <p>Start a focus timer to block distracting apps. Open a pose or 3D model while you work and keep the timer running.</p>
+              <div class="ab-screen-picker" role="group" aria-label="Drawing screenshots">
+                <button type="button" data-pick-screen="timer" aria-controls="ab-tour-screens" aria-pressed="true">Timer</button>
+                <button type="button" data-pick-screen="references" aria-controls="ab-tour-screens" aria-pressed="false">Pose reference</button>
+                <button type="button" data-pick-screen="3d" aria-controls="ab-tour-screens" aria-pressed="false">3D model</button>
               </div>
             </div>
-          </div>
-        </section>
-
-        <section class="ab-section" aria-labelledby="ab-features-heading">
-          <div class="ab-section-head ab-reveal">
-            <h2 id="ab-features-heading" class="ab-display ab-display--md">
-              Simple <em>by</em> Design
-            </h2>
-            <p class="ab-lead">
-              Simple features for artists to structure and track their art
-              habits.
-            </p>
-          </div>
-          <div class="ab-features">
-            <article class="ab-feature ab-reveal">
-              <span class="ab-feature-ghost" aria-hidden="true">01</span>
-              <h3>Weekly schedule</h3>
-              <p>
-                Build a week that will help you get to your art goals.
-              </p>
-            </article>
-            <article class="ab-feature ab-reveal" style="--rv: 1">
-              <span class="ab-feature-ghost" aria-hidden="true">02</span>
-              <h3>Focused sessions</h3>
-              <p>
-                When you begin a session, Art Block limits distractions so you
-                can focus on your practice.
-              </p>
-            </article>
-            <article class="ab-feature ab-reveal" style="--rv: 2">
-              <span class="ab-feature-ghost" aria-hidden="true">03</span>
-              <h3>Log and stats</h3>
-              <p>
-                Keep an honest history of what you did and for how long, then
-                review detailed stats over time.
-              </p>
-            </article>
-          </div>
-        </section>
+            <figure class="ab-chapter-visual">
+              <img src="../images/ArtBlock_Tour_Timer.webp" alt="The figure drawing timer with focus mode active" width="720" height="1561" loading="lazy" decoding="async" />
+            </figure>
+          </section>
+          <section class="ab-chapter" id="reflect" data-chapter="profile" aria-labelledby="ab-reflect-title">
+            <div class="ab-desk-plane" aria-hidden="true">
+              <img class="ab-desk-art ab-desk-mark ab-desk-art--reflect-rub" src="../images/mess_2.png" alt="" width="654" height="630" loading="lazy" decoding="async" />
+              <img class="ab-desk-art ab-desk-prop ab-desk-art--pen" src="../images/Props/pen_2.png" alt="" width="285" height="375" loading="lazy" decoding="async" />
+            </div>
+            <div class="ab-chapter-copy">
+              <p class="ab-kicker">Reflect</p>
+              <h2 id="ab-reflect-title">See your practice build.</h2>
+              <p>Add a photo after a session and watch your drawing diary fill up. Keep a weekly streak, or use Art Block Pro to see where your practice time goes.</p>
+              <div class="ab-screen-picker" role="group" aria-label="Practice history screenshots">
+                <button type="button" data-pick-screen="profile" aria-controls="ab-tour-screens" aria-pressed="true">Diary</button>
+                <button type="button" data-pick-screen="streak" aria-controls="ab-tour-screens" aria-pressed="false">Streak</button>
+                <button type="button" data-pick-screen="stats" aria-controls="ab-tour-screens" aria-pressed="false">Pro stats</button>
+              </div>
+            </div>
+            <figure class="ab-chapter-visual">
+              <img src="../images/ArtBlock_Tour_Profile.webp" alt="The practice diary, with dated sketches from figure drawing sessions" width="720" height="1561" loading="lazy" decoding="async" />
+            </figure>
+          </section>
+          <section class="ab-chapter" id="events" data-chapter="events" aria-labelledby="ab-events-title">
+            <div class="ab-desk-plane" aria-hidden="true">
+              <img class="ab-desk-art ab-desk-mark ab-desk-art--events-rub" src="../images/mess_2.png" alt="" width="654" height="630" loading="lazy" decoding="async" />
+            </div>
+            <div class="ab-chapter-copy">
+              <p class="ab-kicker">Events Near Me</p>
+              <h2 id="ab-events-title">Find a room to draw in.</h2>
+              <p>Find figure drawing sessions and art workshops nearby. Check the time and venue, then get directions when you’re ready to go.</p>
+            </div>
+            <figure class="ab-chapter-visual">
+              <img src="../images/ArtBlock_Tour_Events.webp" alt="Events Near Me map and details for a local figure drawing session" width="720" height="1561" loading="lazy" decoding="async" />
+            </figure>
+          </section>
+        </div>
       </div>
 
-      <section class="ab-creator ab-reveal" aria-label="From the creator">
+      <section class="ab-creator ab-reveal" id="story" aria-label="From the creator">
         <div class="ab-creator-bg" aria-hidden="true">
-            <img
-              class="ab-creator-bg-img ab-creator-bg-img--left"
-              src="../images/IMG_0425.JPG"
-              alt=""
-              width="1200"
-              height="900"
-              loading="lazy"
-              decoding="async"
-            />
-            <img
-              class="ab-creator-bg-img ab-creator-bg-img--right"
-              src="../images/IMG_0428.JPG"
-              alt=""
-              width="1200"
-              height="900"
-              loading="lazy"
-              decoding="async"
-            />
+          <img class="ab-creator-bg-img ab-creator-bg-img--left" src="../images/ArtBlock_Studio_Drawing_Left.webp" alt="" width="1080" height="1440" loading="lazy" decoding="async" />
+          <img class="ab-creator-bg-img ab-creator-bg-img--right" src="../images/ArtBlock_Studio_Drawing.webp" alt="" width="1080" height="1440" loading="lazy" decoding="async" />
           <div class="ab-creator-scrim"></div>
         </div>
         <div class="ab-wrap">
           <div class="ab-creator-prose">
+              <p class="ab-kicker ab-kicker--on-dark">From the studio</p>
               <p>
                 Hi! Thanks for checking <strong>Art Block</strong>.
               </p>
@@ -484,9 +302,26 @@
               </p>
               <p>
                 Feel free to reach out with any suggestions on how I can
-                improve the app!
+                improve the app.
               </p>
-              <p class="creator-signature">-Efe</p>
+              <p class="creator-signature">— Efe</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="ab-closer ab-reveal" aria-labelledby="ab-closer-heading">
+        <div class="ab-desk-plane ab-desk-plane--closer" aria-hidden="true">
+          <img class="ab-desk-art ab-desk-prop ab-desk-art--closing-shavings" src="../images/Props/trash.png" alt="" width="183" height="150" loading="lazy" decoding="async" />
+        </div>
+        <div class="ab-wrap">
+          <div class="ab-closer-card">
+            <p class="ab-kicker">Art Block</p>
+            <h2 id="ab-closer-heading" class="ab-display ab-display--md">
+              Coming soon
+            </h2>
+            <p class="ab-lead">
+              Art Block is on its way to iOS and Android.
+            </p>
           </div>
         </div>
       </section>
@@ -519,114 +354,6 @@
       document.getElementById("year").textContent = new Date().getFullYear();
 
       (function () {
-        var track = document.getElementById("phone-carousel-track");
-        if (!track) return;
-        var root = track.closest("[data-phone-mockup]");
-        var dots = root ? root.querySelectorAll(".phone-carousel-dot") : [];
-        var prevBtn = root ? root.querySelector(".phone-carousel-arrow--prev") : null;
-        var nextBtn = root ? root.querySelector(".phone-carousel-arrow--next") : null;
-
-        function setActive(i) {
-          var n = Math.max(0, Math.min(i, dots.length - 1));
-          dots.forEach(function (dot, j) {
-            var on = j === n;
-            dot.classList.toggle("is-active", on);
-            dot.setAttribute("aria-selected", on ? "true" : "false");
-          });
-          if (prevBtn) prevBtn.disabled = n === 0;
-          if (nextBtn) nextBtn.disabled = n === dots.length - 1;
-        }
-
-        function goToSlide(index) {
-          var w = track.clientWidth;
-          if (!w) return;
-          track.scrollTo({ left: index * w, behavior: "smooth" });
-          setActive(index);
-        }
-
-        dots.forEach(function (dot) {
-          dot.addEventListener("click", function () {
-            goToSlide(Number(dot.getAttribute("data-slide") || 0));
-          });
-        });
-
-        if (prevBtn) {
-          prevBtn.addEventListener("click", function () {
-            var w = track.clientWidth;
-            if (!w) return;
-            goToSlide(Math.round(track.scrollLeft / w) - 1);
-          });
-        }
-        if (nextBtn) {
-          nextBtn.addEventListener("click", function () {
-            var w = track.clientWidth;
-            if (!w) return;
-            goToSlide(Math.round(track.scrollLeft / w) + 1);
-          });
-        }
-
-        setActive(0);
-
-        var scrollEndTimer;
-        track.addEventListener(
-          "scroll",
-          function () {
-            window.clearTimeout(scrollEndTimer);
-            scrollEndTimer = window.setTimeout(function () {
-              var w = track.clientWidth;
-              if (!w) return;
-              var i = Math.round(track.scrollLeft / w);
-              setActive(i);
-            }, 60);
-          },
-          { passive: true }
-        );
-
-        track.addEventListener("keydown", function (e) {
-          var w = track.clientWidth;
-          if (!w) return;
-          var i = Math.round(track.scrollLeft / w);
-          if (e.key === "ArrowRight") {
-            e.preventDefault();
-            goToSlide(Math.min(i + 1, dots.length - 1));
-          } else if (e.key === "ArrowLeft") {
-            e.preventDefault();
-            goToSlide(Math.max(i - 1, 0));
-          }
-        });
-
-        var autoEveryMs = 3200;
-        var autoIv = null;
-        function stopAuto() {
-          if (autoIv !== null) {
-            clearInterval(autoIv);
-            autoIv = null;
-          }
-        }
-        function startAuto() {
-          stopAuto();
-          if (
-            !dots.length ||
-            window.matchMedia("(prefers-reduced-motion: reduce)").matches
-          ) {
-            return;
-          }
-          autoIv = window.setInterval(function () {
-            if (document.hidden) return;
-            var w = track.clientWidth;
-            if (!w) return;
-            var i = Math.round(track.scrollLeft / w);
-            goToSlide((i + 1) % dots.length);
-          }, autoEveryMs);
-        }
-        startAuto();
-        document.addEventListener("visibilitychange", function () {
-          if (document.hidden) stopAuto();
-          else startAuto();
-        });
-      })();
-
-      (function () {
         var els = document.querySelectorAll(".ab-reveal");
         if (!document.documentElement.classList.contains("ab-anim")) return;
         if (!("IntersectionObserver" in window)) {
@@ -651,6 +378,7 @@
         });
       })();
     </script>
-    <script src="../js/interactive-surface.js?v=4" defer></script>
+    <script src="../js/artblock-tour.js?v=5" defer></script>
+    <script src="../js/interactive-surface.js?v=6" defer></script>
   </body>
 </html>

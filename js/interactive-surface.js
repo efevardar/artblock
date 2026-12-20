@@ -27,10 +27,12 @@
   var dpr = 1;
 
   function documentSize() {
-    var doc = document.documentElement;
+    // Measure the page itself, not its overflow: the old canvas may still
+    // be larger than the viewport after a resize.
+    var bounds = body.getBoundingClientRect();
     return {
-      w: Math.max(doc.scrollWidth, doc.clientWidth, window.innerWidth),
-      h: Math.max(doc.scrollHeight, doc.clientHeight, window.innerHeight),
+      w: Math.ceil(bounds.width),
+      h: Math.ceil(bounds.height),
     };
   }
 
@@ -38,7 +40,7 @@
     return !!(
       target &&
       target.closest &&
-      target.closest("a, button, input, textarea, select, label")
+      target.closest("a, button, input, textarea, select, label, [data-phone-mockup]")
     );
   }
 
@@ -50,10 +52,15 @@
   }
 
   function resizeCanvas() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
     var size = documentSize();
     var w = size.w;
     var h = size.h;
+    var previousDpr = dpr;
+    dpr = Math.min(window.devicePixelRatio || 1, 2, 4096 / Math.max(w, h, 1));
+    var width = Math.max(1, Math.floor(w * dpr));
+    var height = Math.max(1, Math.floor(h * dpr));
+    if (canvas.width === width && canvas.height === height &&
+        canvas.style.width === w + "px" && canvas.style.height === h + "px") return;
     var snapshot = null;
 
     if (canvas.width > 0 && canvas.height > 0) {
@@ -63,8 +70,8 @@
       snapshot.getContext("2d").drawImage(canvas, 0, 0);
     }
 
-    canvas.width = Math.floor(w * dpr);
-    canvas.height = Math.floor(h * dpr);
+    canvas.width = width;
+    canvas.height = height;
     canvas.style.width = w + "px";
     canvas.style.height = h + "px";
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -72,7 +79,8 @@
 
     if (snapshot) {
       ctx.setTransform(1, 0, 0, 1, 0, 0);
-      ctx.drawImage(snapshot, 0, 0);
+      var ratio = dpr / previousDpr;
+      ctx.drawImage(snapshot, 0, 0, snapshot.width * ratio, snapshot.height * ratio);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       applyStrokeSettings();
     }

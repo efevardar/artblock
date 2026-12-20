@@ -8,12 +8,15 @@
       name="description"
       content="Vardar Studio — independent apps and creative tools. Explore our projects including Art Block."
     />
+    <meta name="theme-color" content="#201a14" />
     <meta
       name="google-site-verification"
       content="vxPduzwVfpOe1LMOSj0YXxZcFMXsHFTTzbTGpFFpbu0"
     />
     <link rel="canonical" href="https://www.vardarstudio.com/" />
-    <link rel="stylesheet" href="css/main.css?v=4" />
+    <link rel="icon" href="images/AppIcon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="images/AppIcon.png" />
+    <link rel="stylesheet" href="css/main.css?v=20" />
     <script>
       (function () {
         if (/\/index\.html$/i.test(location.pathname)) {
@@ -49,6 +52,12 @@
             <span class="studio-title-vardar">Vardar</span>
             <span class="studio-title-studio">Studio</span>
           </h1>
+          <p
+            class="studio-lead studio-open-item studio-open-fade"
+            data-open-id="lead"
+          >
+            A small studio making quiet tools for artists.
+          </p>
         </div>
       </section>
 
@@ -73,14 +82,7 @@
                   decoding="async"
                 />
                 <span class="project-tile-body">
-                  <img
-                    src="images/LogoType_dark.png"
-                    alt="Art Block"
-                    class="project-tile-logotype"
-                    width="400"
-                    height="80"
-                    decoding="async"
-                  />
+                  <span class="project-tile-name">Art Block</span>
                   <span class="project-tile-sub"
                     >Consistency for your art habits</span
                   >
@@ -114,12 +116,13 @@
     >
       <div class="wrap">
         <p class="copyright">
-          © <span id="year"></span> Vardar Studio. All rights reserved.
+          © <span id="year"></span> Vardar Studio.
+          <a href="mailto:contact@vardarstudio.com">contact@vardarstudio.com</a>
         </p>
       </div>
     </footer>
-    <script src="js/interactive-surface.js?v=4" defer></script>
-    <script src="js/studio.js?v=4" defer></script>
+    <script src="js/interactive-surface.js?v=6" defer></script>
+    <script src="js/studio.js?v=5" defer></script>
     <script>
       document.getElementById("year").textContent = new Date().getFullYear();
 
