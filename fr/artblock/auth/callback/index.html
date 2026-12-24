@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ouverture d’Art Block…</title>
+    <meta name="robots" content="noindex,nofollow" />
+    <link rel="canonical" href="https://www.vardarstudio.com/fr/artblock/auth/callback/" />
+    <link rel="icon" href="../../../../images/AppIcon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="../../../../images/AppIcon.png" />
+    <link rel="stylesheet" href="../../../../css/main.css?v=23" />
+    <script>
+      (function () {
+        // Keep query + hash (Supabase puts tokens in the fragment).
+        if (/\/index\.html$/i.test(location.pathname)) {
+          history.replaceState(
+            null,
+            "",
+            location.pathname.replace(/\/index\.html$/i, "/") +
+              location.search +
+              location.hash
+          );
+        }
+
+        var customScheme = "artblock://auth/callback" + location.search + location.hash;
+
+        // Fallback open for browsers that didn't hand off via Android App Links.
+        setTimeout(function () {
+          window.location.href = customScheme;
+        }, 50);
+      })();
+    </script>
+  </head>
+  <body class="legal-doc artblock auth-status">
+    <div class="artblock-scenery artblock-scenery--minimal" aria-hidden="true">
+      <div class="artblock-scenery__tile"></div>
+    </div>
+    <header class="ab-topbar">
+      <a href="../../../" class="ab-meta ab-topbar-link"
+        ><span class="ab-mark" aria-hidden="true">✦</span> Vardar Studio</a
+      >
+      <div class="lang-switch" role="navigation" aria-label="Langue">
+        <span lang="fr" aria-current="page">FR</span>
+        <span class="lang-switch-sep" aria-hidden="true">/</span>
+        <a href="../../../../artblock/auth/callback/" lang="en" hreflang="en">EN</a>
+      </div>
+    </header>
+    <main class="auth-status-main">
+      <article class="ab-card auth-status-card">
+        <img
+          class="auth-status-icon"
+          src="../../../../images/AppIcon.png"
+          alt="Art Block"
+          width="72"
+          height="72"
+          decoding="async"
+        />
+        <h1>Ouverture d’Art Block</h1>
+        <p class="auth-status-lead">
+          Si l’application ne s’ouvre pas, touchez le bouton ci-dessous. Ne
+          modifiez pas le lien de cette page&nbsp;: il sert à confirmer le
+          courriel ou à réinitialiser le mot de passe.
+        </p>
+        <p style="margin-top: 1.25rem">
+          <a
+            id="open-app"
+            class="ab-topbar-link"
+            href="artblock://auth/callback"
+            >Ouvrir Art Block</a
+          >
+        </p>
+      </article>
+    </main>
+    <footer class="site-footer legal-doc-footer">
+      <div class="wrap">
+        <p class="copyright">
+          © <span id="year"></span> Art Block. Tous droits réservés.
+        </p>
+      </div>
+    </footer>
+    <script src="../../../../js/lang.js?v=1" defer></script>
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+      // Point the button at the same query/hash Supabase appended.
+      document.getElementById("open-app").href =
+        "artblock://auth/callback" + location.search + location.hash;
+      var enLink = document.querySelector('.lang-switch a[hreflang="en"]');
+      if (enLink) enLink.href = enLink.getAttribute("href") + location.search + location.hash;
+    </script>
+  </body>
+</html>

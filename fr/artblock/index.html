@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Art Block — De la constance pour vos habitudes artistiques</title>
+    <meta
+      name="description"
+      content="Prenez le temps de dessiner avec Art Block. Planifiez votre semaine, restez concentré, et tenez un journal de votre pratique. Bientôt sur iOS et Android."
+    />
+    <meta name="theme-color" content="#e8e6dd" />
+    <link rel="canonical" href="https://www.vardarstudio.com/fr/artblock/" />
+    <link rel="alternate" hreflang="en" href="https://www.vardarstudio.com/artblock/" />
+    <link rel="alternate" hreflang="fr" href="https://www.vardarstudio.com/fr/artblock/" />
+    <link rel="alternate" hreflang="x-default" href="https://www.vardarstudio.com/artblock/" />
+    <link rel="icon" href="../../images/ArtBlock_Icon_96.webp" type="image/webp" />
+    <link rel="apple-touch-icon" href="../../images/AppIcon.png" />
+    <link rel="stylesheet" href="../../css/main.css?v=23" />
+    <script>
+      (function () {
+        if (/\/index\.html$/i.test(location.pathname)) {
+          history.replaceState(
+            null,
+            "",
+            location.pathname.replace(/\/index\.html$/i, "/") +
+              location.search +
+              location.hash
+          );
+        }
+      })();
+    </script>
+    <script>
+      (function () {
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          document.documentElement.classList.add("ab-anim");
+        }
+      })();
+    </script>
+    <script>
+      (function () {
+        if (sessionStorage.getItem("vardar-page-transition") !== "to-artblock") {
+          return;
+        }
+        sessionStorage.removeItem("vardar-page-transition");
+        document.documentElement.classList.add("page-from-studio");
+        function reveal() {
+          document.documentElement.classList.add("page-from-studio-ready");
+        }
+        if (document.readyState === "loading") {
+          document.addEventListener("DOMContentLoaded", function () {
+            requestAnimationFrame(function () {
+              requestAnimationFrame(reveal);
+            });
+          });
+        } else {
+          requestAnimationFrame(function () {
+            requestAnimationFrame(reveal);
+          });
+        }
+      })();
+    </script>
+  </head>
+  <body
+    class="home artblock artblock-tour"
+    data-draw-stroke="rgba(26, 28, 30, 0.48)"
+  >
+    <a class="ab-skip" href="#main">Aller au contenu</a>
+    <div class="artblock-scenery" aria-hidden="true">
+      <div class="artblock-scenery__tile"></div>
+    </div>
+    <canvas
+      class="studio-draw-canvas"
+      aria-hidden="true"
+      width="1"
+      height="1"
+    ></canvas>
+    <header class="ab-topbar">
+      <a href="./" class="ab-topbar-brand" aria-label="Accueil Art Block">
+        <img
+          src="../../images/ArtBlock_Icon_96.webp"
+          alt=""
+          class="ab-topbar-icon"
+          width="36"
+          height="36"
+          decoding="async"
+        />
+        <span class="ab-topbar-wordmark">Art Block</span>
+      </a>
+      <nav class="ab-topbar-nav" aria-label="Page">
+        <a href="#practice">Découvrir</a>
+        <a href="#story">Créateur</a>
+        <a href="../" class="ab-meta ab-topbar-link"
+          ><span class="ab-mark" aria-hidden="true">✦</span> Vardar Studio</a
+        >
+        <div class="lang-switch" role="navigation" aria-label="Langue">
+          <span lang="fr" aria-current="page">FR</span>
+          <span class="lang-switch-sep" aria-hidden="true">/</span>
+          <a href="../../artblock/" lang="en" hreflang="en">EN</a>
+        </div>
+      </nav>
+    </header>
+    <main id="main" class="ab-main">
+      <div class="ab-wrap ab-walkthrough" data-walkthrough>
+        <section class="ab-hero" data-chapter="logo" aria-label="Art Block">
+          <div class="ab-desk-plane" aria-hidden="true">
+            <img class="ab-desk-art ab-desk-mark ab-desk-art--hero-rub" src="../../images/mess_2.png" alt="" width="654" height="630" decoding="async" />
+            <img class="ab-desk-art ab-desk-prop ab-desk-art--charcoal" src="../../images/Props/charcoal_1.png" alt="" width="184" height="221" decoding="async" />
+            <img class="ab-desk-art ab-desk-prop ab-desk-art--hero-shavings" src="../../images/Props/trash.png" alt="" width="183" height="150" decoding="async" />
+            <img class="ab-desk-art ab-desk-prop ab-desk-art--hero-stump" src="../../images/Props/stump_1.png" alt="" width="223" height="401" decoding="async" />
+            <img class="ab-desk-art ab-desk-prop ab-desk-art--pastels" src="../../images/Props/charcoal_2.png" alt="" width="241" height="361" decoding="async" />
+            <img class="ab-desk-art ab-desk-prop ab-desk-art--hero-pencil" src="../../images/Props/pencil_3.png" alt="" width="298" height="411" decoding="async" />
+          </div>
+          <div class="ab-hero-copy">
+            <p class="ab-kicker">Un compagnon de pratique pour artistes</p>
+            <h1 class="ab-display">
+              Le grand <span>art</span><br>
+              <em>demande</em> de grandes<br>
+              <span>habitudes</span>.
+            </h1>
+            <p class="ab-tagline">
+              Prenez le temps de dessiner. Planifiez votre semaine, restez
+              concentré, et voyez votre pratique progresser.
+            </p>
+            <a class="ab-explore" href="#practice">
+              Voir comment ça marche <span aria-hidden="true">↓</span>
+            </a>
+            <p class="ab-hero-note">Bientôt sur iOS et Android.</p>
+          </div>
+        </section>
+        <div class="ab-device-rail">
+          <div class="ab-device-pin">
+              <div
+                class="phone-mockup ab-story-device"
+                data-phone-mockup
+                role="group"
+                aria-label="Captures d’écran d’Art Block"
+              >
+                <div class="phone-mockup-body" data-preview-screen>
+                  <div class="phone-mockup-screen">
+                    <div class="ab-screen-stack" id="ab-tour-screens">
+                      <figure class="ab-screen is-current" data-screen="logo">
+                        <img
+                          src="../../images/ArtBlock_Tour_Logo.webp"
+                          alt="Logo Art Block sur papier texturé"
+                          width="720"
+                          height="1558"
+                          fetchpriority="high"
+                          decoding="async"
+                        />
+                      </figure>
+                      <figure class="ab-screen" data-screen="today" aria-hidden="true">
+                        <img
+                          data-src="../../images/ArtBlock_Tour_Today.webp"
+                          alt="Écran Aujourd’hui d’Art Block avec la semaine, Événements près de moi et une pratique de dessin de modèle"
+                          width="720"
+                          height="1561"
+                          decoding="async"
+                        />
+                      </figure>
+                      <figure class="ab-screen" data-screen="timer" aria-hidden="true">
+                        <img
+                          data-src="../../images/ArtBlock_Tour_Timer.webp"
+                          alt="Minuteur d’Art Block pendant une séance, avec le mode concentration activé"
+                          width="720"
+                          height="1561"
+                          decoding="async"
+                        />
+                      </figure>
+                      <figure class="ab-screen" data-screen="references" aria-hidden="true">
+                        <img data-src="../../images/ArtBlock_Tour_References.webp" alt="La référence de pose pour le dessin de modèle pendant une séance" width="720" height="1561" decoding="async" />
+                      </figure>
+                      <figure class="ab-screen" data-screen="3d" aria-hidden="true">
+                        <img data-src="../../images/ArtBlock_Tour_3D.webp" alt="Une référence de crâne en 3D avec des commandes d’éclairage" width="720" height="1561" decoding="async" />
+                      </figure>
+                      <figure class="ab-screen" data-screen="profile" aria-hidden="true">
+                        <img
+                          data-src="../../images/ArtBlock_Tour_Profile.webp"
+                          alt="Journal Art Block avec des dessins de modèle"
+                          width="720"
+                          height="1561"
+                          decoding="async"
+                        />
+                      </figure>
+                      <figure class="ab-screen" data-screen="streak" aria-hidden="true">
+                        <img data-src="../../images/ArtBlock_Tour_Streak.webp" alt="La célébration d’une série de six semaines dans Art Block" width="720" height="1561" decoding="async" />
+                      </figure>
+                      <figure class="ab-screen" data-screen="stats" aria-hidden="true">
+                        <img data-src="../../images/ArtBlock_Tour_Stats.webp" alt="Statistiques Art Block Pro par médium et par discipline" width="720" height="1561" decoding="async" />
+                      </figure>
+                      <figure class="ab-screen" data-screen="events" aria-hidden="true">
+                        <img data-src="../../images/ArtBlock_Tour_Events.webp" alt="Carte Événements près de moi et détails d’une séance locale de dessin de modèle" width="720" height="1561" decoding="async" />
+                      </figure>
+                    </div>
+                  </div>
+                </div>
+                <p class="ab-screen-status" role="status" data-screen-status></p>
+              </div>
+          </div>
+        </div>
+
+        <div class="ab-practice" aria-label="Découvrir l’application Art Block" role="region">
+          <section class="ab-chapter" id="practice" data-chapter="today" aria-labelledby="ab-plan-title">
+            <div class="ab-desk-plane" aria-hidden="true">
+              <img class="ab-desk-art ab-desk-prop ab-desk-art--plan-pencil" src="../../images/Props/pencil_5.png" alt="" width="163" height="245" loading="lazy" decoding="async" />
+              <img class="ab-desk-art ab-desk-prop ab-desk-art--plan-shavings" src="../../images/Props/trash.png" alt="" width="183" height="150" loading="lazy" decoding="async" />
+              <img class="ab-desk-art ab-desk-mark ab-desk-art--plan-rub" src="../../images/mess_1.png" alt="" width="654" height="630" loading="lazy" decoding="async" />
+            </div>
+            <div class="ab-chapter-copy">
+              <p class="ab-kicker">Planifier</p>
+              <h2 id="ab-plan-title">Planifiez votre semaine.</h2>
+              <p>Choisissez un jour pour le dessin de modèle, puis répétez-le chaque semaine. Le jour venu, la séance est prête.</p>
+            </div>
+            <figure class="ab-chapter-visual">
+              <img src="../../images/ArtBlock_Tour_Today.webp" alt="Le plan de la semaine avec une pratique de dessin de modèle à venir" width="720" height="1561" loading="lazy" decoding="async" />
+            </figure>
+          </section>
+          <section class="ab-chapter" id="draw" data-chapter="timer" aria-labelledby="ab-draw-title">
+            <div class="ab-desk-plane" aria-hidden="true">
+              <img class="ab-desk-art ab-desk-prop ab-desk-art--mechanical" src="../../images/Props/mechpencil.png" alt="" width="158" height="477" loading="lazy" decoding="async" />
+              <img class="ab-desk-art ab-desk-prop ab-desk-art--draw-stump" src="../../images/Props/stump_1.png" alt="" width="223" height="401" loading="lazy" decoding="async" />
+              <img class="ab-desk-art ab-desk-prop ab-desk-art--eraser" src="../../images/Props/eraser_1.png" alt="" width="212" height="206" loading="lazy" decoding="async" />
+            </div>
+            <div class="ab-chapter-copy">
+              <p class="ab-kicker">Dessiner</p>
+              <h2 id="ab-draw-title">Asseyez-vous et dessinez.</h2>
+              <p>Lancez un minuteur pour bloquer les applis qui distraient. Ouvrez une pose ou un modèle 3D, et laissez le minuteur tourner.</p>
+              <div class="ab-screen-picker" role="group" aria-label="Captures de la séance de dessin">
+                <button type="button" data-pick-screen="timer" aria-controls="ab-tour-screens" aria-pressed="true">Minuteur</button>
+                <button type="button" data-pick-screen="references" aria-controls="ab-tour-screens" aria-pressed="false">Référence de pose</button>
+                <button type="button" data-pick-screen="3d" aria-controls="ab-tour-screens" aria-pressed="false">Modèle 3D</button>
+              </div>
+            </div>
+            <figure class="ab-chapter-visual">
+              <img src="../../images/ArtBlock_Tour_Timer.webp" alt="Le minuteur de dessin de modèle avec le mode concentration activé" width="720" height="1561" loading="lazy" decoding="async" />
+            </figure>
+          </section>
+          <section class="ab-chapter" id="reflect" data-chapter="profile" aria-labelledby="ab-reflect-title">
+            <div class="ab-desk-plane" aria-hidden="true">
+              <img class="ab-desk-art ab-desk-mark ab-desk-art--reflect-rub" src="../../images/mess_2.png" alt="" width="654" height="630" loading="lazy" decoding="async" />
+              <img class="ab-desk-art ab-desk-prop ab-desk-art--pen" src="../../images/Props/pen_2.png" alt="" width="285" height="375" loading="lazy" decoding="async" />
+            </div>
+            <div class="ab-chapter-copy">
+              <p class="ab-kicker">Progrès</p>
+              <h2 id="ab-reflect-title">Voyez vos progrès.</h2>
+              <p>Ajoutez une photo après une séance et voyez votre journal se remplir. Gardez une série de semaines, ou utilisez Art Block Pro pour voir où va votre temps.</p>
+              <div class="ab-screen-picker" role="group" aria-label="Captures de l’historique de pratique">
+                <button type="button" data-pick-screen="profile" aria-controls="ab-tour-screens" aria-pressed="true">Journal</button>
+                <button type="button" data-pick-screen="streak" aria-controls="ab-tour-screens" aria-pressed="false">Série</button>
+                <button type="button" data-pick-screen="stats" aria-controls="ab-tour-screens" aria-pressed="false">Stats Pro</button>
+              </div>
+            </div>
+            <figure class="ab-chapter-visual">
+              <img src="../../images/ArtBlock_Tour_Profile.webp" alt="Le journal de pratique, avec des croquis datés de séances de dessin de modèle" width="720" height="1561" loading="lazy" decoding="async" />
+            </figure>
+          </section>
+          <section class="ab-chapter" id="events" data-chapter="events" aria-labelledby="ab-events-title">
+            <div class="ab-desk-plane" aria-hidden="true">
+              <img class="ab-desk-art ab-desk-mark ab-desk-art--events-rub" src="../../images/mess_2.png" alt="" width="654" height="630" loading="lazy" decoding="async" />
+            </div>
+            <div class="ab-chapter-copy">
+              <p class="ab-kicker">Événements près de moi</p>
+              <h2 id="ab-events-title">Trouvez un lieu pour dessiner.</h2>
+              <p>Trouvez des séances de dessin de modèle et des ateliers près de chez vous. Vérifiez l’heure et le lieu, puis lancez l’itinéraire.</p>
+            </div>
+            <figure class="ab-chapter-visual">
+              <img src="../../images/ArtBlock_Tour_Events.webp" alt="Carte Événements près de moi et détails d’une séance locale de dessin de modèle" width="720" height="1561" loading="lazy" decoding="async" />
+            </figure>
+          </section>
+        </div>
+      </div>
+
+      <section class="ab-creator ab-reveal" id="story" aria-label="De la part du créateur">
+        <div class="ab-creator-bg" aria-hidden="true">
+          <img class="ab-creator-bg-img ab-creator-bg-img--left" src="../../images/ArtBlock_Studio_Drawing_Left.webp" alt="" width="1080" height="1440" loading="lazy" decoding="async" />
+          <img class="ab-creator-bg-img ab-creator-bg-img--right" src="../../images/ArtBlock_Studio_Drawing.webp" alt="" width="1080" height="1440" loading="lazy" decoding="async" />
+          <div class="ab-creator-scrim"></div>
+        </div>
+        <div class="ab-wrap">
+          <div class="ab-creator-prose">
+              <p class="ab-kicker ab-kicker--on-dark">Du studio</p>
+              <p>
+                Salut&nbsp;! Merci de passer voir <strong>Art Block</strong>.
+              </p>
+              <p>
+                Je suis
+                <a
+                  href="https://www.artstation.com/efevardar"
+                  class="creator-inline-link"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  ><strong>Efe</strong></a
+                >, le créateur d’<strong>Art Block</strong>. Je suis artiste
+                dans le jeu vidéo depuis plus de 8 ans.
+              </p>
+              <p>
+                L’idée d’<strong>Art Block</strong> vient d’une appli
+                d’entraînement que j’utilise depuis un an. Je n’avais jamais
+                été régulier au gym, mais cette appli a rendu ça
+                étonnamment facile.
+              </p>
+              <p>
+                Ça m’a fait voir à quel point ma pratique créative manquait
+                de ce soutien. L’école d’art m’avait donné ce rythme, mais
+                avec les années j’ai perdu une bonne partie de cette
+                structure au quotidien.
+              </p>
+              <p>
+                J’ai donc créé <strong>Art Block</strong> pour moi&nbsp;: un
+                outil pour rester organisé, motivé et constant. Ça m’a
+                vraiment aidé, et je le partage en espérant qu’il aide
+                aussi d’autres artistes.
+              </p>
+              <p>
+                Écrivez-moi si vous avez des idées pour améliorer l’appli.
+              </p>
+              <p class="creator-signature">— Efe</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="ab-closer ab-reveal" aria-labelledby="ab-closer-heading">
+        <div class="ab-desk-plane ab-desk-plane--closer" aria-hidden="true">
+          <img class="ab-desk-art ab-desk-prop ab-desk-art--closing-shavings" src="../../images/Props/trash.png" alt="" width="183" height="150" loading="lazy" decoding="async" />
+        </div>
+        <div class="ab-wrap">
+          <div class="ab-closer-card">
+            <p class="ab-kicker">Art Block</p>
+            <h2 id="ab-closer-heading" class="ab-display ab-display--md">
+              Bientôt
+            </h2>
+            <p class="ab-lead">
+              Art Block arrive bientôt sur iOS et Android.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="ab-footer">
+      <div class="ab-wrap ab-footer-row">
+        <a href="./" class="footer-brand ab-footer-brand">
+          <img
+            src="../../images/Logotype.png"
+            alt="Art Block"
+            class="footer-logotype"
+            width="400"
+            height="80"
+            decoding="async"
+          />
+        </a>
+        <nav class="ab-footer-links ab-meta" aria-label="Mentions légales">
+          <a href="support/">Soutien</a>
+          <a href="privacy/">Politique de confidentialité</a>
+          <a href="terms/">Conditions d’utilisation</a>
+          <a href="account-management/">Gestion du compte</a>
+        </nav>
+        <p class="ab-copyright">
+          © <span id="year"></span> Art Block. Tous droits réservés.
+        </p>
+      </div>
+    </footer>
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      (function () {
+        var els = document.querySelectorAll(".ab-reveal");
+        if (!document.documentElement.classList.contains("ab-anim")) return;
+        if (!("IntersectionObserver" in window)) {
+          els.forEach(function (el) {
+            el.classList.add("is-in");
+          });
+          return;
+        }
+        var io = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-in");
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
+        );
+        els.forEach(function (el) {
+          io.observe(el);
+        });
+      })();
+    </script>
+    <script src="../../js/artblock-tour.js?v=7" defer></script>
+    <script src="../../js/interactive-surface.js?v=6" defer></script>
+    <script src="../../js/lang.js?v=1" defer></script>
+  </body>
+</html>

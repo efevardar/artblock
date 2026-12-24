@@ -10,9 +10,12 @@
     />
     <meta name="theme-color" content="#e8e6dd" />
     <link rel="canonical" href="https://www.vardarstudio.com/artblock/" />
+    <link rel="alternate" hreflang="en" href="https://www.vardarstudio.com/artblock/" />
+    <link rel="alternate" hreflang="fr" href="https://www.vardarstudio.com/fr/artblock/" />
+    <link rel="alternate" hreflang="x-default" href="https://www.vardarstudio.com/artblock/" />
     <link rel="icon" href="../images/ArtBlock_Icon_96.webp" type="image/webp" />
     <link rel="apple-touch-icon" href="../images/AppIcon.png" />
-    <link rel="stylesheet" href="../css/main.css?v=20" />
+    <link rel="stylesheet" href="../css/main.css?v=23" />
     <script>
       (function () {
         if (/\/index\.html$/i.test(location.pathname)) {
@@ -89,6 +92,11 @@
         <a href="../" class="ab-meta ab-topbar-link"
           ><span class="ab-mark" aria-hidden="true">✦</span> Vardar Studio</a
         >
+        <div class="lang-switch" role="navigation" aria-label="Language">
+          <a href="../fr/artblock/" lang="fr" hreflang="fr">FR</a>
+          <span class="lang-switch-sep" aria-hidden="true">/</span>
+          <span lang="en" aria-current="page">EN</span>
+        </div>
       </nav>
     </header>
     <main id="main" class="ab-main">
@@ -378,7 +386,8 @@
         });
       })();
     </script>
-    <script src="../js/artblock-tour.js?v=5" defer></script>
+    <script src="../js/artblock-tour.js?v=6" defer></script>
     <script src="../js/interactive-surface.js?v=6" defer></script>
+    <script src="../js/lang.js?v=1" defer></script>
   </body>
 </html>

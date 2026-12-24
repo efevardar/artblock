@@ -2651,6 +2651,12 @@ body.home.artblock .ab-display--md {
   letter-spacing: -0.05em;
   text-wrap: initial;
 }
+html[lang="fr"] .ab-walkthrough .ab-hero h1.ab-display {
+  max-width: none;
+  font-size: clamp(2.05rem, 3.45vw, 2.9rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
 .ab-hero .ab-display span {
   color: var(--accent);
 }
@@ -2907,6 +2913,9 @@ body.home.artblock .ab-lead {
   .ab-walkthrough .ab-hero h1.ab-display {
     margin-inline: auto;
     font-size: clamp(2.35rem, 8.8vw, 4rem);
+  }
+  html[lang="fr"] .ab-walkthrough .ab-hero h1.ab-display {
+    font-size: clamp(1.75rem, 7.4vw, 2.3rem);
   }
   body.home.artblock .ab-tagline {
     margin: 16px auto 18px;
@@ -3237,4 +3246,62 @@ body.studio-home .studio-projects-heading {
 .site-footer--studio .copyright a:focus {
   color: var(--studio-text);
   text-decoration: none;
+}
+
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  white-space: nowrap;
+}
+.lang-switch a,
+.lang-switch [aria-current="page"] {
+  color: var(--text-sub);
+  text-decoration: none;
+}
+.lang-switch a:hover,
+.lang-switch a:focus {
+  color: var(--accent);
+  text-decoration: none;
+}
+.lang-switch [aria-current="page"] {
+  color: var(--text-primary);
+}
+.lang-switch-sep {
+  color: var(--text-sub);
+  opacity: 0.55;
+}
+body.legal-doc .ab-topbar .lang-switch {
+  margin-left: auto;
+}
+body.legal-doc .ab-topbar .ab-topbar-home {
+  margin-left: 16px;
+}
+body.studio-home .lang-switch {
+  position: absolute;
+  top: 22px;
+  right: 24px;
+  z-index: 3;
+}
+body.studio-home .lang-switch a,
+body.studio-home .lang-switch [aria-current="page"],
+body.studio-home .lang-switch-sep {
+  color: var(--studio-text-sub);
+}
+body.studio-home .lang-switch [aria-current="page"] {
+  color: var(--studio-text);
+}
+body.studio-home .lang-switch a:hover,
+body.studio-home .lang-switch a:focus {
+  color: var(--studio-text);
+}
+@media (max-width: 640px) {
+  body.studio-home .lang-switch {
+    top: 16px;
+    right: 16px;
+  }
 }

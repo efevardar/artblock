@@ -67,7 +67,9 @@
     const id = ++selection;
     const origin = window.scrollY;
     if (!await prepare(key, true)) {
-      if (id === selection) status.textContent = "Couldn’t load that screenshot. Try again.";
+      if (id === selection) status.textContent = document.documentElement.lang === "fr"
+        ? "Impossible de charger cette capture. Réessayez."
+        : "Couldn’t load that screenshot. Try again.";
       return;
     }
     if (id !== selection || short.matches) return;
@@ -76,7 +78,9 @@
     markChoice(group, key);
     if (Math.abs(window.scrollY - origin) < 36) {
       manual = { key, origin, index: beats.indexOf(owner) };
-      status.textContent = `${button.textContent.trim()} screenshot shown.`;
+      status.textContent = document.documentElement.lang === "fr"
+        ? `Capture « ${button.textContent.trim()} » affichée.`
+        : `${button.textContent.trim()} screenshot shown.`;
     }
     schedule();
   });

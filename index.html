@@ -14,9 +14,12 @@
       content="vxPduzwVfpOe1LMOSj0YXxZcFMXsHFTTzbTGpFFpbu0"
     />
     <link rel="canonical" href="https://www.vardarstudio.com/" />
+    <link rel="alternate" hreflang="en" href="https://www.vardarstudio.com/" />
+    <link rel="alternate" hreflang="fr" href="https://www.vardarstudio.com/fr/" />
+    <link rel="alternate" hreflang="x-default" href="https://www.vardarstudio.com/" />
     <link rel="icon" href="images/AppIcon.png" type="image/png" />
     <link rel="apple-touch-icon" href="images/AppIcon.png" />
-    <link rel="stylesheet" href="css/main.css?v=20" />
+    <link rel="stylesheet" href="css/main.css?v=23" />
     <script>
       (function () {
         if (/\/index\.html$/i.test(location.pathname)) {
@@ -38,6 +41,11 @@
       width="1"
       height="1"
     ></canvas>
+    <div class="lang-switch" role="navigation" aria-label="Language">
+      <a href="fr/" lang="fr" hreflang="fr">FR</a>
+      <span class="lang-switch-sep" aria-hidden="true">/</span>
+      <span lang="en" aria-current="page">EN</span>
+    </div>
     <main>
       <section class="studio-hero" data-parallax-hero>
         <div class="wrap studio-hero-inner">
@@ -52,12 +60,6 @@
             <span class="studio-title-vardar">Vardar</span>
             <span class="studio-title-studio">Studio</span>
           </h1>
-          <p
-            class="studio-lead studio-open-item studio-open-fade"
-            data-open-id="lead"
-          >
-            A small studio making quiet tools for artists.
-          </p>
         </div>
       </section>
 
@@ -123,6 +125,7 @@
     </footer>
     <script src="js/interactive-surface.js?v=6" defer></script>
     <script src="js/studio.js?v=5" defer></script>
+    <script src="js/lang.js?v=1" defer></script>
     <script>
       document.getElementById("year").textContent = new Date().getFullYear();
 

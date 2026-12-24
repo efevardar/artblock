@@ -11,7 +11,7 @@
     />
     <link rel="icon" href="../../../images/AppIcon.png" type="image/png" />
     <link rel="apple-touch-icon" href="../../../images/AppIcon.png" />
-    <link rel="stylesheet" href="../../../css/main.css?v=20" />
+    <link rel="stylesheet" href="../../../css/main.css?v=23" />
     <script>
       (function () {
         // Keep query + hash (Supabase puts tokens in the fragment).
@@ -42,6 +42,11 @@
       <a href="../../../" class="ab-meta ab-topbar-link"
         ><span class="ab-mark" aria-hidden="true">✦</span> Vardar Studio</a
       >
+      <div class="lang-switch" role="navigation" aria-label="Language">
+        <a href="../../../fr/artblock/auth/callback/" lang="fr" hreflang="fr">FR</a>
+        <span class="lang-switch-sep" aria-hidden="true">/</span>
+        <span lang="en" aria-current="page">EN</span>
+      </div>
     </header>
     <main class="auth-status-main">
       <article class="ab-card auth-status-card">
@@ -75,11 +80,14 @@
         </p>
       </div>
     </footer>
+    <script src="../../../js/lang.js?v=1" defer></script>
     <script>
       document.getElementById("year").textContent = new Date().getFullYear();
       // Point the button at the same query/hash Supabase appended.
       document.getElementById("open-app").href =
         "artblock://auth/callback" + location.search + location.hash;
+      var frLink = document.querySelector('.lang-switch a[hreflang="fr"]');
+      if (frLink) frLink.href = frLink.getAttribute("href") + location.search + location.hash;
     </script>
   </body>
 </html>
