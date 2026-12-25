@@ -12,6 +12,10 @@
     }]));
   const chapters = [...tour.querySelectorAll(".ab-chapter")];
   const beats = ["logo", ...chapters.map((element) => element.dataset.chapter)];
+  const substops = new Map(chapters.flatMap((chapter) => {
+    const keys = [...chapter.querySelectorAll("[data-pick-screen]")].map((button) => button.dataset.pickScreen);
+    return keys.length > 1 ? [[chapter.dataset.chapter, keys]] : [];
+  }));
   const status = tour.querySelector("[data-screen-status]");
   const narrow = matchMedia("(max-width: 760px)");
   const short = matchMedia("(max-height: 480px)");
@@ -19,7 +23,6 @@
 
   const clamp = (x) => Math.min(1, Math.max(0, x));
   const smooth = (x) => x * x * (3 - 2 * x);
-  const choices = new Map();
   const weights = new Map([["logo", 1]]);
   let target = new Map(weights);
   let layout;
@@ -58,6 +61,41 @@
     }
   }
 
+  function syncPickers(key) {
+    for (const chapter of chapters) {
+      const group = chapter.querySelector(".ab-screen-picker");
+      if (group?.querySelector(`[data-pick-screen="${key}"]`)) markChoice(group, key);
+    }
+  }
+
+  function beatRange(index) {
+    const { stops, span, exit } = layout;
+    const enter = index ? stops[index - 1] : 0;
+    const leave = index < stops.length ? stops[index] : exit;
+    const start = enter + span * 0.5;
+    return { start, end: Math.max(start + 1, leave - span * 0.5) };
+  }
+
+  function screenAt(index, y) {
+    const beat = beats[index];
+    const keys = substops.get(beat);
+    if (!keys || !layout) return beat;
+    const { start, end } = beatRange(index);
+    const progress = clamp((y - start) / (end - start));
+    return keys[Math.min(keys.length - 1, Math.floor(progress * keys.length))];
+  }
+
+  function scrollToSubstop(owner, key) {
+    const keys = substops.get(owner);
+    const index = beats.indexOf(owner);
+    if (!keys || index < 1) return;
+    if (measure || !layout) measureTour();
+    const slot = keys.indexOf(key);
+    if (slot < 0) return;
+    const { start, end } = beatRange(index);
+    window.scrollTo(0, start + (slot + 0.5) / keys.length * (end - start));
+  }
+
   tour.addEventListener("click", async (event) => {
     const button = event.target.closest("[data-pick-screen]");
     if (!button || short.matches) return;
@@ -74,10 +112,10 @@
     }
     if (id !== selection || short.matches) return;
 
-    choices.set(owner, key);
     markChoice(group, key);
     if (Math.abs(window.scrollY - origin) < 36) {
-      manual = { key, origin, index: beats.indexOf(owner) };
+      scrollToSubstop(owner, key);
+      manual = { key, origin: window.scrollY, index: beats.indexOf(owner) };
       status.textContent = document.documentElement.lang === "fr"
         ? `Capture « ${button.textContent.trim()} » affichée.`
         : `${button.textContent.trim()} screenshot shown.`;
@@ -139,9 +177,10 @@
     let mix = next < 0 ? 0 : smooth(clamp(0.5 + (y - stops[next]) / span));
     if (reduced.matches) mix = mix < 0.5 ? 0 : 1;
     markReading(mix > (reading === to ? 0.45 : 0.55) ? to : from);
-    const base = choices.get(beats[from]) || beats[from];
-    const incoming = choices.get(beats[to]) || beats[to];
+    const base = screenAt(from, y);
+    const incoming = screenAt(to, y);
     const primary = mix < 0.5 ? base : incoming;
+    if (substops.has(beats[from]) || substops.has(beats[to])) syncPickers(primary);
     if (!screens.get(primary).ready) {
       prepare(primary);
       tiltTarget = 0;
@@ -254,6 +293,9 @@
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
         prepare(entry.target.dataset.chapter);
+        for (const button of entry.target.querySelectorAll("[data-pick-screen]")) {
+          prepare(button.dataset.pickScreen);
+        }
         warm.unobserve(entry.target);
       }
     }, { rootMargin: "0px 0px 80%" });
