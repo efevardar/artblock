@@ -41,6 +41,7 @@
   let station;
   let skipLock = 0;
   let skipDir = 0;
+  let skipY = 0;
   let lastY = 0;
   let goingDown = true;
   let wheelAcc = 0;
@@ -165,21 +166,28 @@
     const keys = keysFor(index);
     if (!keys || short.matches) return;
     if (measure || !layout) measureTour();
+    const target = stationY(index);
+    const y = Math.round(window.scrollY);
+    // Ease only while the station is still ahead of the scroll.
+    const approach = fromBelow ? y > target + 1 : y < target - 1;
     station = {
       index,
       slot: fromBelow ? keys.length - 1 : 0,
-      y: stationY(index),
+      y: approach ? target : y,
       seen: new Set(),
     };
     skipLock = 0;
-    stepLock = performance.now() + 460;
+    skipDir = 0;
+    stepLock = performance.now() + (approach && !reduced.matches ? 460 : 0);
     showStation();
-    easeTo(station.y);
+    if (approach) easeTo(target);
+    else lastY = y;
   }
 
   function release(dir) {
     skipLock = station.index;
     skipDir = dir;
+    skipY = Math.round(window.scrollY);
     station = undefined;
     wheelAcc = 0;
     goingDown = dir > 0;
@@ -212,17 +220,28 @@
   function maybeCapture() {
     if (station || holding || easing || short.matches || !layout) return;
     const y = window.scrollY;
+    if (skipLock) {
+      const reversed = Boolean(skipDir) && goingDown !== (skipDir > 0);
+      if (!reversed && Math.abs(y - skipY) <= 72) return;
+      skipLock = 0;
+      skipDir = 0;
+    }
     const index = activeBeat(y);
-    if (skipLock && (index !== skipLock || goingDown !== (skipDir > 0))) skipLock = 0;
-    if (!keysFor(index) || index === skipLock) return;
-    const target = stationY(index);
-    if (goingDown ? y + 2 < target : y - 2 > target) return;
+    if (!keysFor(index)) return;
+    const dist = y - stationY(index);
+    if (goingDown ? dist < -2 || dist > 72 : dist > 2 || dist < -72) return;
     capture(index, !goingDown);
   }
 
   function holdStation() {
     if (!station || holding || easing) return;
-    if (Math.abs(window.scrollY - station.y) > 1) easeTo(station.y);
+    const drift = window.scrollY - station.y;
+    if (Math.abs(drift) <= 1) return;
+    if (Math.abs(drift) > 180) {
+      release(drift > 0 ? 1 : -1);
+      return;
+    }
+    jumpTo(station.y);
   }
 
   function onScroll() {
@@ -298,6 +317,7 @@
       station = undefined;
       skipLock = 0;
       skipDir = 0;
+      skipY = 0;
       easing = false;
       if (easeFrame) cancelAnimationFrame(easeFrame);
       easeFrame = 0;
@@ -326,7 +346,9 @@
       enter: railBox.top + y - stickyTop,
       exit: railBox.bottom + y - stickyTop - pinHeight,
     };
-    if (station) station.y = stationY(station.index);
+    if (station && Math.abs(station.y - stationY(station.index)) <= 2) {
+      station.y = stationY(station.index);
+    }
   }
 
   function markReading(index) {
@@ -477,8 +499,18 @@
     touchY = event.touches[0]?.clientY;
   }, { passive: true });
   window.addEventListener("touchmove", (event) => {
-    if (!station || short.matches || touchY == null) return;
+    if (short.matches || touchY == null) return;
+    if (station || easing) {
+      event.preventDefault();
+      return;
+    }
+    const y = event.touches[0]?.clientY;
+    if (y == null) return;
+    const dir = Math.sign(touchY - y);
+    const hit = magnetTarget(dir);
+    if (!hit) return;
     event.preventDefault();
+    capture(hit.index, dir < 0);
   }, { passive: false });
   window.addEventListener("touchend", (event) => {
     if (!station || short.matches || touchY == null) return;
