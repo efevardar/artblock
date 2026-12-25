@@ -54,7 +54,9 @@
   let departDir = 0;
   let departGoal = 0;
   let departFrame = 0;
+  let swipe = null;
   const EASE_MS = 980;
+  const SWIPE_MS = 460;
 
   function prepare(key, retry = false) {
     const screen = screens.get(key);
@@ -193,13 +195,39 @@
     return best;
   }
 
-  function showStation() {
+  function clearSwipe() {
+    if (!swipe) return;
+    for (const key of [swipe.from, swipe.to]) {
+      const screen = screens.get(key);
+      if (!screen) continue;
+      screen.element.style.transform = "";
+    }
+    swipe = null;
+  }
+
+  function beginSwipe(from, to) {
+    const keys = keysFor(station.index);
+    const dir = keys.indexOf(to) >= keys.indexOf(from) ? 1 : -1;
+    if (swipe) {
+      screens.get(swipe.from)?.element.style.removeProperty("transform");
+      screens.get(swipe.to)?.element.style.removeProperty("transform");
+    }
+    swipe = { from, to, dir, start: performance.now() };
+  }
+
+  function showStation(animate = false) {
     const keys = keysFor(station.index);
     const key = keys[station.slot];
+    const previous = shown.get(beats[station.index]);
     shown.set(beats[station.index], key);
     station.seen.add(key);
     syncPickers(key);
     for (const item of keys) prepare(item);
+    if (animate && previous && previous !== key && !reduced.matches && screens.get(key).ready) {
+      beginSwipe(previous, key);
+    } else if (!animate) {
+      clearSwipe();
+    }
     schedule();
   }
 
@@ -246,7 +274,7 @@
     const next = station.slot + dir;
     if (next >= 0 && next < keys.length) {
       station.slot = next;
-      showStation();
+      showStation(true);
       return true;
     }
     if (station.seen.size < keys.length) return true;
@@ -370,7 +398,7 @@
       if (keys) {
         if (!station || station.index !== index) capture(index, false);
         station.slot = Math.max(0, keys.indexOf(key));
-        showStation();
+        showStation(true);
       }
       manual = { key, origin: window.scrollY, index };
       status.textContent = document.documentElement.lang === "fr"
@@ -447,6 +475,7 @@
       if (!screens.get(key).ready) prepare(key);
       return;
     }
+    clearSwipe();
     if (manual) {
       markReading(manual.index);
       target = new Map([[manual.key, 1]]);
@@ -490,11 +519,47 @@
       tiltTarget = 0;
       station = undefined;
       easing = false;
+      clearSwipe();
     } else {
       if (measure) measureTour();
       if (sample) sampleTour();
     }
     measure = sample = false;
+
+    if (swipe) {
+      const t = clamp((time - swipe.start) / SWIPE_MS);
+      const p = 1 - (1 - t) ** 3;
+      for (const [key, screen] of screens) {
+        const active = key === swipe.from || key === swipe.to;
+        const shift = key === swipe.from ? -swipe.dir * p * 100
+          : key === swipe.to ? swipe.dir * (1 - p) * 100 : 0;
+        const opacity = active ? 1 : 0;
+        screen.opacity = opacity;
+        screen.element.style.opacity = opacity;
+        screen.element.style.transform = active ? `translateX(${shift.toFixed(2)}%)` : "";
+        screen.element.classList.toggle("is-layer", active);
+        weights.set(key, key === swipe.to ? p : key === swipe.from ? 1 - p : 0);
+      }
+      const incoming = screens.get(swipe.to).element;
+      if (displayed !== swipe.to && p > 0.45) {
+        screens.get(displayed).element.setAttribute("aria-hidden", "true");
+        screens.get(displayed).element.classList.remove("is-current");
+        incoming.removeAttribute("aria-hidden");
+        incoming.classList.add("is-current");
+        displayed = swipe.to;
+      }
+      phone.style.transform = "";
+      tilt = 0;
+      if (t < 1) {
+        frame = requestAnimationFrame(paint);
+        return;
+      }
+      clearSwipe();
+      weights.set(displayed, 1);
+      lastTime = undefined;
+      schedule();
+      return;
+    }
 
     // Damp input steps, without replaying intermediate chapters after a fast jump.
     const ease = short.matches || reduced.matches

@@ -2728,6 +2728,10 @@ body.artblock .ab-story-device .phone-mockup-body {
   border-radius: calc(var(--ab-device-width) * 0.106);
   box-shadow: 0 0 0 2px #121211;
   background: #111;
+  overflow: hidden;
+}
+.ab-story-device .ab-screen-stack {
+  overflow: hidden;
 }
 .ab-screen-stack,
 .ab-screen {
