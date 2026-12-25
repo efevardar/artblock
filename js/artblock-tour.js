@@ -40,12 +40,15 @@
   let shade = -1;
   let station;
   let skipLock = 0;
+  let skipDir = 0;
   let lastY = 0;
   let goingDown = true;
   let wheelAcc = 0;
   let stepLock = 0;
   let touchY;
   let holding = false;
+  let easing = false;
+  let easeFrame = 0;
 
   function prepare(key, retry = false) {
     const screen = screens.get(key);
@@ -104,6 +107,50 @@
     holding = false;
   }
 
+  function easeTo(y, done) {
+    if (easeFrame) cancelAnimationFrame(easeFrame);
+    const from = window.scrollY;
+    if (reduced.matches || Math.abs(y - from) < 1) {
+      jumpTo(y);
+      easing = false;
+      done?.();
+      return;
+    }
+    easing = true;
+    holding = true;
+    const start = performance.now();
+    const duration = 460;
+    const tick = (now) => {
+      const t = clamp((now - start) / duration);
+      const eased = 1 - (1 - t) ** 3;
+      window.scrollTo({ top: from + (y - from) * eased, left: 0, behavior: "instant" });
+      if (t < 1) {
+        easeFrame = requestAnimationFrame(tick);
+        return;
+      }
+      easeFrame = 0;
+      holding = false;
+      easing = false;
+      lastY = window.scrollY;
+      done?.();
+    };
+    easeFrame = requestAnimationFrame(tick);
+  }
+
+  function magnetTarget(dir) {
+    if (station || easing || holding || short.matches || !layout || !dir) return;
+    if (skipLock && dir !== skipDir) skipLock = 0;
+    let best;
+    for (let index = 1; index < beats.length; index++) {
+      if (!keysFor(index) || index === skipLock) continue;
+      const target = stationY(index);
+      const dist = target - window.scrollY;
+      if (dir > 0 && dist > 2 && dist <= 220) best = !best || dist < best.dist ? { index, dist } : best;
+      if (dir < 0 && dist < -2 && -dist <= 220) best = !best || -dist < best.dist ? { index, dist: -dist } : best;
+    }
+    return best;
+  }
+
   function showStation() {
     const keys = keysFor(station.index);
     const key = keys[station.slot];
@@ -125,12 +172,14 @@
       seen: new Set(),
     };
     skipLock = 0;
-    jumpTo(station.y);
+    stepLock = performance.now() + 460;
     showStation();
+    easeTo(station.y);
   }
 
   function release(dir) {
     skipLock = station.index;
+    skipDir = dir;
     station = undefined;
     wheelAcc = 0;
     goingDown = dir > 0;
@@ -161,10 +210,10 @@
   }
 
   function maybeCapture() {
-    if (station || holding || short.matches || !layout) return;
+    if (station || holding || easing || short.matches || !layout) return;
     const y = window.scrollY;
     const index = activeBeat(y);
-    if (skipLock && index !== skipLock) skipLock = 0;
+    if (skipLock && (index !== skipLock || goingDown !== (skipDir > 0))) skipLock = 0;
     if (!keysFor(index) || index === skipLock) return;
     const target = stationY(index);
     if (goingDown ? y + 2 < target : y - 2 > target) return;
@@ -172,8 +221,8 @@
   }
 
   function holdStation() {
-    if (!station || holding) return;
-    if (Math.abs(window.scrollY - station.y) > 1) jumpTo(station.y);
+    if (!station || holding || easing) return;
+    if (Math.abs(window.scrollY - station.y) > 1) easeTo(station.y);
   }
 
   function onScroll() {
@@ -186,7 +235,19 @@
   }
 
   function onWheel(event) {
-    if (!station || short.matches) return;
+    if (short.matches) return;
+    if (easing) {
+      event.preventDefault();
+      return;
+    }
+    if (!station) {
+      const dir = Math.sign(event.deltaY);
+      const hit = magnetTarget(dir);
+      if (!hit) return;
+      event.preventDefault();
+      capture(hit.index, dir < 0);
+      return;
+    }
     event.preventDefault();
     const now = performance.now();
     if (now < stepLock) return;
@@ -194,8 +255,8 @@
     if (Math.abs(wheelAcc) < 28) return;
     const dir = Math.sign(wheelAcc);
     wheelAcc = 0;
-    stepLock = now + 260;
-    if (!stepStation(dir)) window.scrollBy(0, dir * 64);
+    stepLock = now + 280;
+    stepStation(dir);
   }
 
   tour.addEventListener("click", async (event) => {
@@ -236,6 +297,11 @@
     if (link) {
       station = undefined;
       skipLock = 0;
+      skipDir = 0;
+      easing = false;
+      if (easeFrame) cancelAnimationFrame(easeFrame);
+      easeFrame = 0;
+      holding = false;
     }
   });
 
@@ -330,6 +396,7 @@
       target = new Map([["logo", 1]]);
       tiltTarget = 0;
       station = undefined;
+      easing = false;
     } else {
       if (measure) measureTour();
       if (sample) sampleTour();
@@ -395,6 +462,7 @@
       ++selection;
       manual = undefined;
       station = undefined;
+      easing = false;
       markReading(-1);
       pin.style.removeProperty("--ab-pin-shade");
       shade = -1;
@@ -419,16 +487,15 @@
     touchY = undefined;
     if (Math.abs(delta) < 36) return;
     const dir = Math.sign(delta);
-    if (!stepStation(dir)) window.scrollBy(0, dir * 64);
+    stepStation(dir);
   });
   window.addEventListener("keydown", (event) => {
-    if (!station || short.matches) return;
+    if (!station || short.matches || easing) return;
     const down = event.key === "ArrowDown" || event.key === "PageDown" || event.key === " ";
     const up = event.key === "ArrowUp" || event.key === "PageUp";
     if (!down && !up) return;
     event.preventDefault();
-    const dir = down ? 1 : -1;
-    if (!stepStation(dir)) window.scrollBy(0, dir * 64);
+    stepStation(down ? 1 : -1);
   });
   window.addEventListener("resize", resize);
   window.addEventListener("pageshow", resize);
