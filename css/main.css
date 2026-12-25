@@ -2525,6 +2525,19 @@ body.home.artblock .ab-topbar {
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
 }
+.artblock-tour .ab-topbar::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: var(--accent-gold);
+  transform: scaleX(var(--ab-progress, 0));
+  transform-origin: left;
+  opacity: 0;
+}
+.artblock-tour .ab-topbar.in-tour::after {
+  opacity: 1;
+}
 @media (prefers-reduced-transparency: reduce) {
   body.home.artblock .ab-topbar {
     background: #e8e6dd;
@@ -2586,6 +2599,49 @@ body.home.artblock .ab-topbar {
   }
   .artblock-tour .ab-topbar-nav .ab-mark {
     display: none;
+  }
+  .artblock-tour .ab-topbar-brand {
+    flex-shrink: 0;
+    white-space: nowrap;
+    gap: 6px;
+  }
+  .artblock-tour .ab-topbar-link {
+    letter-spacing: 0.06em;
+  }
+}
+@media (max-width: 400px) {
+  body.home.artblock.artblock-tour .ab-topbar {
+    min-height: 61px;
+    padding-inline: clamp(10px, 8vw - 16px, 16px);
+    gap: 6px;
+  }
+  .artblock-tour .ab-topbar-wordmark {
+    font-size: 0.9375rem;
+  }
+  .artblock-tour .ab-topbar-nav {
+    gap: 8px;
+  }
+}
+@media (max-width: 370px) {
+  .artblock-tour .ab-topbar-icon {
+    width: 24px;
+    height: 24px;
+  }
+  .artblock-tour .ab-topbar-wordmark {
+    font-size: 0.875rem;
+  }
+  .artblock-tour .ab-topbar-nav {
+    column-gap: 6px;
+  }
+  .artblock-tour .lang-switch {
+    gap: 2px;
+  }
+  .artblock-tour .ab-topbar-link {
+    font-size: 0.625rem;
+    letter-spacing: 0;
+  }
+  .artblock-tour .ab-topbar-nav a:not(.ab-topbar-link) {
+    font-size: 0.75rem;
   }
 }
 
@@ -2743,21 +2799,51 @@ body.artblock .ab-story-device .phone-mockup-body {
   visibility: hidden;
 }
 .ab-screen.is-current,
-.ab-screen.is-layer {
+.ab-slide-strip .ab-screen {
   visibility: visible;
+}
+.ab-screen-stack::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--ab-chrome) center / cover;
+  mask-image: linear-gradient(#000 6.25%, transparent 6.4% 94.6%, #000 94.8%);
+}
+/* The reference capture is the only one exported without a home indicator. */
+.ab-story-device .phone-mockup-screen:has([data-screen="references"].is-current)::after {
+  content: "";
+  position: absolute;
+  inset: auto 32% 0.9%;
+  height: 0.5%;
+  background: #050505;
+  border-radius: 999px;
+}
+.ab-slide-strip {
+  display: flex;
+  height: 100%;
+}
+.ab-slide-strip .ab-screen {
+  position: relative;
+  flex: 0 0 100%;
+  min-width: 0;
+  overflow: clip;
+  overflow-clip-margin: 1px;
 }
 .ab-screen img {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
   object-position: center;
+  /* Crop the dark outer pixels baked into the screenshot edges. */
+  transform: scaleX(1.016);
   user-select: none;
   -webkit-user-drag: none;
 }
-.ab-screen[data-screen="logo"]::after {
+.ab-screen-stack::before {
   content: "";
   position: absolute;
+  z-index: 1;
   top: 1.36%;
   left: 34%;
   width: 32%;
@@ -2775,30 +2861,58 @@ body.artblock .ab-story-device .phone-mockup-body {
 }
 .is-guided .ab-screen-picker {
   display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 16px;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 24px;
+  padding: 4px;
+  position: relative;
+  border: 1px solid var(--ab-rule);
+  border-radius: 32px;
+  background: color-mix(in srgb, var(--bg-panel) 58%, transparent);
+  box-shadow: inset 0 1px 3px #302b2410;
+}
+.ab-screen-picker::before {
+  content: "";
+  position: absolute;
+  inset: 4px auto 4px 0;
+  width: var(--ab-pill-width);
+  transform: translateX(var(--ab-pill-x));
+  border-radius: 28px;
+  background: var(--accent-gold);
+  box-shadow: var(--shadow-emboss);
 }
 .ab-screen-picker button {
+  min-width: min-content;
   min-height: 44px;
-  padding: 6px 13px;
-  border: 1px solid var(--ab-rule);
-  border-radius: 999px;
+  position: relative;
+  padding: 6px clamp(10px, 1.4vw, 20px);
+  border: 0;
+  border-radius: 28px;
   background: transparent;
-  color: var(--accent);
+  color: var(--text-sub);
   font: inherit;
   font-size: 0.8125rem;
   font-weight: 600;
+  line-height: 1.25;
+  text-wrap: balance;
+  overflow-wrap: normal;
   cursor: pointer;
   scroll-margin-top: var(--ab-practice-offset);
 }
-.ab-screen-picker button:hover {
+.ab-screen-picker button:hover:not([aria-pressed="true"]) {
   background: var(--accent-gold-soft);
 }
 .ab-screen-picker button[aria-pressed="true"] {
-  border-color: var(--accent);
-  background: var(--accent-gold);
   color: var(--text-primary);
+}
+.ab-screen-picker [data-pick-screen="3d"] {
+  white-space: nowrap;
+}
+@media (max-width: 375px) {
+  .ab-screen-picker button {
+    padding-inline: 7px;
+    font-size: 0.75rem;
+  }
 }
 .ab-screen-status {
   position: absolute;
@@ -2811,6 +2925,7 @@ body.artblock .ab-story-device .phone-mockup-body {
 }
 .ab-practice {
   grid-area: practice;
+  counter-reset: chapter;
   padding-bottom: clamp(44px, 13svh, 120px);
 }
 body.home.artblock .ab-lead {
@@ -2818,6 +2933,7 @@ body.home.artblock .ab-lead {
   line-height: 1.65;
 }
 .ab-chapter {
+  counter-increment: chapter;
   display: flex;
   align-items: start;
   flex-direction: column;
@@ -2831,8 +2947,21 @@ body.home.artblock .ab-lead {
 .is-guided .ab-chapter {
   min-height: max(345px, 72svh);
 }
-.is-guided .ab-chapter:last-child {
+.is-guided .ab-practice > .ab-chapter:last-child {
   min-height: max(345px, 83svh);
+}
+.is-guided .ab-station {
+  border-left: 1px solid var(--ab-rule);
+}
+.is-guided .ab-station::after {
+  content: "";
+  display: block;
+  height: calc(var(--ab-steps) * clamp(320px, 55svh, 560px));
+}
+.is-guided .ab-station .ab-chapter {
+  position: sticky;
+  top: var(--ab-stop);
+  border-left: 0;
 }
 .ab-chapter::before {
   content: "";
@@ -2848,6 +2977,23 @@ body.home.artblock .ab-lead {
 .ab-chapter.is-reading::before {
   background: var(--accent-gold);
   box-shadow: 0 0 0 5px var(--bg);
+}
+.ab-chapter-copy {
+  min-width: 0;
+  max-width: 100%;
+}
+.ab-chapter-copy .ab-kicker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+.ab-chapter-copy .ab-kicker::before {
+  content: counter(chapter, decimal-leading-zero);
+  padding-right: 12px;
+  border-right: 1px solid var(--ab-rule);
+  font-variant-numeric: tabular-nums;
 }
 .ab-chapter-visual {
   margin: 0;
@@ -2880,16 +3026,50 @@ body.home.artblock .ab-lead {
   color: var(--text-sub);
 }
 @media (prefers-reduced-motion: no-preference) {
+  .artblock-tour .ab-topbar::after {
+    transition: opacity 240ms;
+  }
+  .is-guided .ab-slide-strip.is-sliding {
+    transition: transform 490ms cubic-bezier(0.22, 0.75, 0.22, 1);
+  }
+  .is-guided .ab-screen-stack:has(.is-sliding)::after {
+    /* Change the stationary bars as the new screen crosses the midpoint. */
+    transition: background-image 0s 100ms allow-discrete;
+  }
+  .ab-screen-picker::before {
+    transition: transform 420ms cubic-bezier(0.22, 0.75, 0.22, 1),
+      width 420ms cubic-bezier(0.22, 0.75, 0.22, 1);
+  }
+  .ab-screen-picker button {
+    transition: color 200ms, background-color 200ms;
+  }
   .is-guided .ab-chapter::before {
     transition: background-color 240ms ease, box-shadow 360ms ease;
   }
-  .is-guided .ab-chapter-copy {
-    transition: opacity 420ms ease, transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
+  /* Round each sticky edge on the scroll timeline itself. Browsers without
+     view timelines get plain sticky positioning, never a delayed JS offset. */
+  @supports (animation-timeline: view()) and (animation-range: contain 80px) {
+    .is-guided .ab-station {
+      view-timeline-name: --station;
+      view-timeline-inset: var(--ab-stop) calc(100% - var(--ab-stop) - var(--ab-height));
+    }
+    .is-guided .ab-station .ab-chapter {
+      animation: ab-arrive linear, ab-depart linear;
+      animation-timeline: --station, --station;
+      animation-range: contain -80px contain 80px,
+        contain calc(100% - 80px) contain calc(100% + 80px);
+    }
   }
-  .is-guided .ab-chapter:not(.has-read):not(:focus-within) .ab-chapter-copy {
-    opacity: 0.84;
-    transform: translateY(8px);
-  }
+}
+@keyframes ab-arrive {
+  0% { transform: translateY(0); animation-timing-function: ease-in; }
+  50% { transform: translateY(20px); animation-timing-function: ease-out; }
+  100% { transform: translateY(0); }
+}
+@keyframes ab-depart {
+  0% { transform: translateY(0); animation-timing-function: ease-in; }
+  50% { transform: translateY(-20px); animation-timing-function: ease-out; }
+  100% { transform: translateY(0); }
 }
 @media (prefers-reduced-motion: reduce) {
   html:has(.ab-walkthrough) {
@@ -2898,7 +3078,7 @@ body.home.artblock .ab-lead {
 }
 @media (max-width: 760px) {
   .ab-walkthrough {
-    --ab-device-width: clamp(116px, 15.4svh, 152px);
+    --ab-device-width: min(32vw, 144px, max(80px, calc((100svh - 375px) / 2.168)));
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto calc(var(--ab-device-height) + 24px) auto;
     grid-template-areas: "hero" "." "practice";
@@ -2950,13 +3130,25 @@ body.home.artblock .ab-lead {
   .is-guided .ab-chapter {
     min-height: max(290px, 42svh);
   }
-  .is-guided .ab-chapter:last-child {
+  .is-guided .ab-practice > .ab-chapter:last-child {
     min-height: max(300px, 51svh);
   }
 }
-@media (max-width: 760px) and (max-height: 620px) {
-  .ab-walkthrough {
-    --ab-device-width: clamp(94px, 17svh, 108px);
+@media (max-width: 760px) and (max-height: 700px) {
+  .is-guided .ab-chapter {
+    padding-block: 16px;
+    min-height: 270px;
+  }
+  .is-guided .ab-chapter-copy h2 {
+    font-size: 1.65rem;
+    margin-block: 6px 8px;
+  }
+  .is-guided .ab-chapter-copy p:not(.ab-kicker) {
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+  .is-guided .ab-screen-picker {
+    margin-top: 12px;
   }
 }
 
@@ -3135,6 +3327,9 @@ body.home.artblock .ab-footer {
   --art-top: 6%;
   --art-angle: -7deg;
 }
+.ab-walkthrough:not(.is-guided) :is(.ab-desk-art--draw-stump, .ab-desk-art--pen) {
+  display: none;
+}
 .ab-desk-art--eraser {
   --art-width: 131px;
   --art-right: 12%;
@@ -3149,10 +3344,10 @@ body.home.artblock .ab-footer {
   --art-angle: -17deg;
 }
 .ab-desk-art--pen {
-  --art-width: 188px;
+  --art-width: 148px;
   --art-right: 2%;
-  --art-top: 13%;
-  --art-height: 40%;
+  --art-top: 2%;
+  --art-height: 25%;
   --art-angle: 13deg;
 }
 .ab-desk-art--events-rub {
@@ -3167,6 +3362,9 @@ body.home.artblock .ab-footer {
   --art-left: 10%;
   --art-top: 49%;
   --art-angle: 12deg;
+}
+.artblock-tour .artblock-scenery {
+  position: fixed;
 }
 .artblock-tour .artblock-scenery__tile {
   background-image: url("../images/ArtBlock_Paper.webp");
