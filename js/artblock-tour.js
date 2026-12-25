@@ -23,6 +23,7 @@
 
   const clamp = (x) => Math.min(1, Math.max(0, x));
   const smooth = (x) => x * x * (3 - 2 * x);
+  const shown = new Map();
   const weights = new Map([["logo", 1]]);
   let target = new Map(weights);
   let layout;
@@ -37,6 +38,14 @@
   let tilt = 0;
   let tiltTarget = 0;
   let shade = -1;
+  let station;
+  let skipLock = 0;
+  let lastY = 0;
+  let goingDown = true;
+  let wheelAcc = 0;
+  let stepLock = 0;
+  let touchY;
+  let holding = false;
 
   function prepare(key, retry = false) {
     const screen = screens.get(key);
@@ -68,32 +77,125 @@
     }
   }
 
-  function beatRange(index) {
-    const { stops, span, exit } = layout;
-    const enter = index ? stops[index - 1] : 0;
-    const leave = index < stops.length ? stops[index] : exit;
-    const start = enter + span * 0.5;
-    return { start, end: Math.max(start + 1, leave - span * 0.5) };
+  function keysFor(index) {
+    return substops.get(beats[index]);
   }
 
-  function screenAt(index, y) {
+  function stationY(index) {
+    const chapter = chapters[index - 1];
+    const top = chapter.getBoundingClientRect().top + window.scrollY;
+    const offset = narrow.matches
+      ? (parseFloat(getComputedStyle(pin).top) || 0) + pin.offsetHeight + 24
+      : 168;
+    return Math.max(0, Math.round(top - offset));
+  }
+
+  function screenAt(index) {
     const beat = beats[index];
     const keys = substops.get(beat);
-    if (!keys || !layout) return beat;
-    const { start, end } = beatRange(index);
-    const progress = clamp((y - start) / (end - start));
-    return keys[Math.min(keys.length - 1, Math.floor(progress * keys.length))];
+    if (!keys) return beat;
+    return shown.get(beat) || (goingDown ? keys[0] : keys[keys.length - 1]);
   }
 
-  function scrollToSubstop(owner, key) {
-    const keys = substops.get(owner);
-    const index = beats.indexOf(owner);
-    if (!keys || index < 1) return;
+  function jumpTo(y) {
+    holding = true;
+    window.scrollTo({ top: y, left: 0, behavior: "instant" });
+    lastY = window.scrollY;
+    holding = false;
+  }
+
+  function showStation() {
+    const keys = keysFor(station.index);
+    const key = keys[station.slot];
+    shown.set(beats[station.index], key);
+    station.seen.add(key);
+    syncPickers(key);
+    for (const item of keys) prepare(item);
+    schedule();
+  }
+
+  function capture(index, fromBelow) {
+    const keys = keysFor(index);
+    if (!keys || short.matches) return;
     if (measure || !layout) measureTour();
-    const slot = keys.indexOf(key);
-    if (slot < 0) return;
-    const { start, end } = beatRange(index);
-    window.scrollTo(0, start + (slot + 0.5) / keys.length * (end - start));
+    station = {
+      index,
+      slot: fromBelow ? keys.length - 1 : 0,
+      y: stationY(index),
+      seen: new Set(),
+    };
+    skipLock = 0;
+    jumpTo(station.y);
+    showStation();
+  }
+
+  function release(dir) {
+    skipLock = station.index;
+    station = undefined;
+    wheelAcc = 0;
+    goingDown = dir > 0;
+  }
+
+  function stepStation(dir) {
+    if (!station) return false;
+    const keys = keysFor(station.index);
+    const next = station.slot + dir;
+    if (next >= 0 && next < keys.length) {
+      station.slot = next;
+      showStation();
+      return true;
+    }
+    if (station.seen.size < keys.length) return true;
+    release(dir);
+    return false;
+  }
+
+  function activeBeat(y) {
+    const { stops, span } = layout;
+    const next = stops.findIndex((stop) => y < stop + span * 0.5);
+    const from = next < 0 ? beats.length - 1 : next;
+    const to = next < 0 ? from : from + 1;
+    let mix = next < 0 ? 0 : smooth(clamp(0.5 + (y - stops[next]) / span));
+    if (reduced.matches) mix = mix < 0.5 ? 0 : 1;
+    return mix > 0.55 ? to : from;
+  }
+
+  function maybeCapture() {
+    if (station || holding || short.matches || !layout) return;
+    const y = window.scrollY;
+    const index = activeBeat(y);
+    if (skipLock && index !== skipLock) skipLock = 0;
+    if (!keysFor(index) || index === skipLock) return;
+    const target = stationY(index);
+    if (goingDown ? y + 2 < target : y - 2 > target) return;
+    capture(index, !goingDown);
+  }
+
+  function holdStation() {
+    if (!station || holding) return;
+    if (Math.abs(window.scrollY - station.y) > 1) jumpTo(station.y);
+  }
+
+  function onScroll() {
+    const y = window.scrollY;
+    if (!holding && Math.abs(y - lastY) > 0.5) goingDown = y > lastY;
+    if (station) holdStation();
+    else maybeCapture();
+    lastY = window.scrollY;
+    schedule();
+  }
+
+  function onWheel(event) {
+    if (!station || short.matches) return;
+    event.preventDefault();
+    const now = performance.now();
+    if (now < stepLock) return;
+    wheelAcc += event.deltaY;
+    if (Math.abs(wheelAcc) < 28) return;
+    const dir = Math.sign(wheelAcc);
+    wheelAcc = 0;
+    stepLock = now + 260;
+    if (!stepStation(dir)) window.scrollBy(0, dir * 64);
   }
 
   tour.addEventListener("click", async (event) => {
@@ -114,13 +216,27 @@
 
     markChoice(group, key);
     if (Math.abs(window.scrollY - origin) < 36) {
-      scrollToSubstop(owner, key);
-      manual = { key, origin: window.scrollY, index: beats.indexOf(owner) };
+      const index = beats.indexOf(owner);
+      const keys = keysFor(index);
+      if (keys) {
+        if (!station || station.index !== index) capture(index, false);
+        station.slot = Math.max(0, keys.indexOf(key));
+        showStation();
+      }
+      manual = { key, origin: window.scrollY, index };
       status.textContent = document.documentElement.lang === "fr"
         ? `Capture « ${button.textContent.trim()} » affichée.`
         : `${button.textContent.trim()} screenshot shown.`;
     }
     schedule();
+  });
+
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest("a[href^='#']");
+    if (link) {
+      station = undefined;
+      skipLock = 0;
+    }
   });
 
   function measureTour() {
@@ -144,6 +260,7 @@
       enter: railBox.top + y - stickyTop,
       exit: railBox.bottom + y - stickyTop - pinHeight,
     };
+    if (station) station.y = stationY(station.index);
   }
 
   function markReading(index) {
@@ -163,6 +280,14 @@
     }
 
     if (manual && Math.abs(y - manual.origin) >= 36) manual = undefined;
+    if (station) {
+      markReading(station.index);
+      target = new Map([[keysFor(station.index)[station.slot], 1]]);
+      tiltTarget = 0;
+      const key = keysFor(station.index)[station.slot];
+      if (!screens.get(key).ready) prepare(key);
+      return;
+    }
     if (manual) {
       markReading(manual.index);
       target = new Map([[manual.key, 1]]);
@@ -177,8 +302,8 @@
     let mix = next < 0 ? 0 : smooth(clamp(0.5 + (y - stops[next]) / span));
     if (reduced.matches) mix = mix < 0.5 ? 0 : 1;
     markReading(mix > (reading === to ? 0.45 : 0.55) ? to : from);
-    const base = screenAt(from, y);
-    const incoming = screenAt(to, y);
+    const base = screenAt(from);
+    const incoming = screenAt(to);
     const primary = mix < 0.5 ? base : incoming;
     if (substops.has(beats[from]) || substops.has(beats[to])) syncPickers(primary);
     if (!screens.get(primary).ready) {
@@ -204,6 +329,7 @@
     if (short.matches) {
       target = new Map([["logo", 1]]);
       tiltTarget = 0;
+      station = undefined;
     } else {
       if (measure) measureTour();
       if (sample) sampleTour();
@@ -268,6 +394,7 @@
     if (short.matches) {
       ++selection;
       manual = undefined;
+      station = undefined;
       markReading(-1);
       pin.style.removeProperty("--ab-pin-shade");
       shade = -1;
@@ -276,7 +403,33 @@
     schedule();
   }
 
-  window.addEventListener("scroll", schedule, { passive: true });
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("wheel", onWheel, { passive: false });
+  window.addEventListener("touchstart", (event) => {
+    touchY = event.touches[0]?.clientY;
+  }, { passive: true });
+  window.addEventListener("touchmove", (event) => {
+    if (!station || short.matches || touchY == null) return;
+    event.preventDefault();
+  }, { passive: false });
+  window.addEventListener("touchend", (event) => {
+    if (!station || short.matches || touchY == null) return;
+    const endY = event.changedTouches[0]?.clientY;
+    const delta = touchY - endY;
+    touchY = undefined;
+    if (Math.abs(delta) < 36) return;
+    const dir = Math.sign(delta);
+    if (!stepStation(dir)) window.scrollBy(0, dir * 64);
+  });
+  window.addEventListener("keydown", (event) => {
+    if (!station || short.matches) return;
+    const down = event.key === "ArrowDown" || event.key === "PageDown" || event.key === " ";
+    const up = event.key === "ArrowUp" || event.key === "PageUp";
+    if (!down && !up) return;
+    event.preventDefault();
+    const dir = down ? 1 : -1;
+    if (!stepStation(dir)) window.scrollBy(0, dir * 64);
+  });
   window.addEventListener("resize", resize);
   window.addEventListener("pageshow", resize);
   document.fonts.ready.then(resize);
