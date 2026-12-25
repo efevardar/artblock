@@ -50,6 +50,11 @@
   let holding = false;
   let easing = false;
   let easeFrame = 0;
+  let departUntil = 0;
+  let departDir = 0;
+  let departGoal = 0;
+  let departFrame = 0;
+  const EASE_MS = 980;
 
   function prepare(key, retry = false) {
     const screen = screens.get(key);
@@ -120,10 +125,10 @@
     easing = true;
     holding = true;
     const start = performance.now();
-    const duration = 460;
+    const duration = EASE_MS;
     const tick = (now) => {
       const t = clamp((now - start) / duration);
-      const eased = 1 - (1 - t) ** 3;
+      const eased = t < 0.5 ? 4 * t * t * t : 1 - ((-2 * t + 2) ** 3) / 2;
       window.scrollTo({ top: from + (y - from) * eased, left: 0, behavior: "instant" });
       if (t < 1) {
         easeFrame = requestAnimationFrame(tick);
@@ -138,8 +143,44 @@
     easeFrame = requestAnimationFrame(tick);
   }
 
+  function stopDepart() {
+    departUntil = 0;
+    departDir = 0;
+    if (departFrame) cancelAnimationFrame(departFrame);
+    departFrame = 0;
+    if (!easing) holding = false;
+  }
+
+  function tickDepart(now) {
+    departFrame = 0;
+    const y = window.scrollY;
+    const diff = departGoal - y;
+    if (Math.abs(diff) < 0.6) {
+      holding = false;
+      lastY = y;
+      if (now < departUntil) departFrame = requestAnimationFrame(tickDepart);
+      else stopDepart();
+      return;
+    }
+    holding = true;
+    const step = diff * (1 - Math.exp(-16 / 340));
+    window.scrollTo({ top: y + step, left: 0, behavior: "instant" });
+    lastY = window.scrollY;
+    departFrame = requestAnimationFrame(tickDepart);
+  }
+
+  function pushDepart(delta) {
+    if (!departFrame) departGoal = window.scrollY;
+    departGoal += delta;
+    if (!departFrame) departFrame = requestAnimationFrame(tickDepart);
+  }
+
+  function departing() {
+    return Boolean(departUntil) && (performance.now() < departUntil || Boolean(departFrame));
+  }
+
   function magnetTarget(dir) {
-    if (station || easing || holding || short.matches || !layout || !dir) return;
+    if (station || easing || (holding && !departing()) || short.matches || !layout || !dir) return;
     if (skipLock && dir !== skipDir) skipLock = 0;
     let best;
     for (let index = 1; index < beats.length; index++) {
@@ -178,7 +219,8 @@
     };
     skipLock = 0;
     skipDir = 0;
-    stepLock = performance.now() + (approach && !reduced.matches ? 460 : 0);
+    stepLock = performance.now() + (approach && !reduced.matches ? EASE_MS : 0);
+    stopDepart();
     showStation();
     if (approach) easeTo(target);
     else lastY = y;
@@ -191,6 +233,11 @@
     station = undefined;
     wheelAcc = 0;
     goingDown = dir > 0;
+    if (!reduced.matches) {
+      departDir = dir;
+      departUntil = performance.now() + EASE_MS;
+      departGoal = window.scrollY;
+    }
   }
 
   function stepStation(dir) {
@@ -218,13 +265,28 @@
   }
 
   function maybeCapture() {
-    if (station || holding || easing || short.matches || !layout) return;
+    if (station || easing || short.matches || !layout) return;
+    if (holding && !departing()) return;
     const y = window.scrollY;
     if (skipLock) {
       const reversed = Boolean(skipDir) && goingDown !== (skipDir > 0);
       if (!reversed && Math.abs(y - skipY) <= 72) return;
       skipLock = 0;
       skipDir = 0;
+    }
+    if (departing()) {
+      for (let index = 1; index < beats.length; index++) {
+        if (!keysFor(index) || index === skipLock) continue;
+        const dist = y - stationY(index);
+        if (departDir > 0 && dist >= -2 && dist <= 72) {
+          capture(index, false);
+          return;
+        }
+        if (departDir < 0 && dist <= 2 && dist >= -72) {
+          capture(index, true);
+          return;
+        }
+      }
     }
     const index = activeBeat(y);
     if (!keysFor(index)) return;
@@ -262,9 +324,16 @@
     if (!station) {
       const dir = Math.sign(event.deltaY);
       const hit = magnetTarget(dir);
-      if (!hit) return;
-      event.preventDefault();
-      capture(hit.index, dir < 0);
+      if (hit) {
+        event.preventDefault();
+        capture(hit.index, dir < 0);
+        return;
+      }
+      if (departing() && dir && dir !== departDir) stopDepart();
+      if (departing() && dir === departDir) {
+        event.preventDefault();
+        pushDepart(event.deltaY);
+      }
       return;
     }
     event.preventDefault();
@@ -319,6 +388,8 @@
       skipDir = 0;
       skipY = 0;
       easing = false;
+      stopDepart();
+      holding = false;
       if (easeFrame) cancelAnimationFrame(easeFrame);
       easeFrame = 0;
       holding = false;
@@ -485,6 +556,8 @@
       manual = undefined;
       station = undefined;
       easing = false;
+      stopDepart();
+      holding = false;
       markReading(-1);
       pin.style.removeProperty("--ab-pin-shade");
       shade = -1;
@@ -508,9 +581,18 @@
     if (y == null) return;
     const dir = Math.sign(touchY - y);
     const hit = magnetTarget(dir);
-    if (!hit) return;
-    event.preventDefault();
-    capture(hit.index, dir < 0);
+    if (hit) {
+      event.preventDefault();
+      capture(hit.index, dir < 0);
+      touchY = y;
+      return;
+    }
+    if (departing() && dir && dir !== departDir) stopDepart();
+    if (departing() && dir === departDir) {
+      event.preventDefault();
+      pushDepart(touchY - y);
+      touchY = y;
+    }
   }, { passive: false });
   window.addEventListener("touchend", (event) => {
     if (!station || short.matches || touchY == null) return;
