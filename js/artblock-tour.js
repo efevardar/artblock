@@ -14,10 +14,40 @@
 
   // Screens stay in document order. Each chapter gets its own gallery so a
   // change inside the chapter can swipe, while a change of chapter can fade.
-  const pages = [...stack.querySelectorAll("[data-screen]")].map((element, index) => ({
-    element, index, image: element.querySelector("img"), ready: index === 0,
-  }));
-  const screens = new Map(pages.map((page) => [page.element.dataset.screen, page]));
+  const screens = new Map();
+  for (const element of stack.querySelectorAll("[data-screen]")) {
+    const key = element.dataset.screen;
+    screens.set(key, { element, image: element.querySelector("img"), ready: key === "logo" });
+  }
+
+  function makeGallery(pages) {
+    const gallery = document.createElement("div");
+    gallery.className = "ab-screen-gallery";
+    stack.append(gallery);
+    if (pages.length === 1) {
+      gallery.append(pages[0].element);
+      return { gallery };
+    }
+
+    // Keep the bottom of each capture stationary under the home indicator.
+    const strip = document.createElement("div");
+    strip.className = "ab-slide-strip";
+    const bars = document.createElement("div");
+    bars.className = "ab-screen-bars";
+    bars.setAttribute("aria-hidden", "true");
+    for (const page of pages) {
+      strip.append(page.element);
+      page.bars = document.createElement("div");
+      page.bars.dataset.capture = page.element.dataset.screen;
+      bars.append(page.bars);
+    }
+    gallery.append(strip, bars);
+    return { gallery, strip, bars };
+  }
+
+  const logo = screens.get("logo");
+  const { gallery: logoGallery } = makeGallery([logo]);
+  logoGallery.classList.add("is-shown");
 
   // Each multi-screen chapter has its own stretch of native scroll. The sticky
   // chapter and device stay in place; only the gallery inside the bezel moves.
@@ -26,7 +56,8 @@
     const buttons = [...element.querySelectorAll("[data-pick-screen]")];
     const keys = buttons.length > 1 ? buttons.map((button) => button.dataset.pickScreen)
       : [element.dataset.chapter];
-    const chapter = { element, picker, buttons, pages: keys.map((key) => screens.get(key)), slot: 0 };
+    const pages = keys.map((key) => screens.get(key));
+    const chapter = { element, picker, buttons, pages, slot: 0, ...makeGallery(pages) };
     if (keys.length === 1) return chapter;
 
     const runway = document.createElement("div");
@@ -37,32 +68,9 @@
 
     return { ...chapter, runway };
   });
-  const logo = screens.get("logo");
 
-  function makeGallery(group) {
-    const gallery = document.createElement("div");
-    gallery.className = "ab-screen-gallery";
-    if (group.length > 1) {
-      const strip = document.createElement("div");
-      strip.className = "ab-slide-strip";
-      for (const page of group) strip.append(page.element);
-      gallery.append(strip);
-      gallery.strip = strip;
-    } else {
-      gallery.append(group[0].element);
-    }
-    stack.append(gallery);
-    return gallery;
-  }
-
-  const logoGallery = makeGallery([logo]);
-  for (const chapter of chapters) chapter.gallery = makeGallery(chapter.pages);
-  const galleries = [logoGallery, ...chapters.map((chapter) => chapter.gallery)];
-  logoGallery.classList.add("is-shown");
-
-  let displayed;
+  let displayed = logo;
   let displayedGallery = logoGallery;
-  let holdTimer = 0;
   let active;
   let frame;
   let needsLayout = true;
@@ -80,7 +88,10 @@
       page.ready = ready;
       page.failed = !ready;
       page.loading = null;
-      if (ready) schedule();
+      if (ready) {
+        if (page.bars) page.bars.style.backgroundImage = `url("${page.image.src}")`;
+        schedule();
+      }
       return ready;
     });
     return page.loading;
@@ -154,24 +165,25 @@
     positionPill(chapter);
   }
 
-  function showGallery(gallery, fade) {
-    window.clearTimeout(holdTimer);
-    const previous = displayedGallery;
-    const animate = Boolean(fade && previous && previous !== gallery);
-    stack.classList.toggle("is-fading", animate);
-    stack.classList.toggle("is-sliding", !animate && Boolean(gallery.strip));
-    // Keep the outgoing chapter fully visible underneath while the next one
-    // fades in on top, so the phone never dips through its dark background.
-    for (const item of galleries) {
-      item.classList.toggle("is-held", animate && item === previous);
-      item.classList.toggle("is-shown", item === gallery);
+  // Retarget every visible layer from the same instant, even on a third
+  // station mid-fade. Their weights still add to one, with no cleanup timer.
+  function crossfade(container, next, duration) {
+    const layers = [...container.children];
+    const animate = duration && !short.matches && !reduced.matches;
+    const weights = animate && layers.map((layer) => Number(getComputedStyle(layer).opacity));
+    // Clear an interrupted blend promptly on a fling across several stops.
+    if (animate && weights.some((weight) => weight > 0 && weight < 1)) {
+      duration = Math.min(duration, 180);
     }
-    displayedGallery = gallery;
-    if (!animate) return;
-    holdTimer = window.setTimeout(() => {
-      previous.classList.remove("is-held");
-      stack.classList.remove("is-fading");
-    }, 560);
+    layers.forEach((layer, i) => {
+      for (const animation of layer.getAnimations()) animation.cancel();
+      const selected = layer === next;
+      layer.classList.toggle("is-shown", selected);
+      if (!animate || weights[i] === Number(selected)) return;
+      layer.animate({ opacity: [weights[i], Number(selected)] }, {
+        duration, easing: "cubic-bezier(0.33, 0, 0.2, 1)",
+      });
+    });
   }
 
   function display(chapter) {
@@ -188,20 +200,21 @@
     const sameStation = displayedGallery === gallery;
     // Swipe only between screens of the same chapter. A chapter change fades,
     // including a fast jump that skips the screens in between.
-    if (gallery.strip) {
-      gallery.strip.classList.toggle("is-sliding", Boolean(displayed) && sameStation && !reduced.matches);
-      gallery.strip.style.transform = `translate3d(${-100 * chapter.slot}%, 0, 0)`;
+    if (chapter?.strip) {
+      const { strip, slot, pages, bars } = chapter;
+      const from = pages.indexOf(displayed);
+      const slide = sameStation && pages.slice(Math.min(from, slot), Math.max(from, slot) + 1)
+        .every((item) => item.ready);
+      strip.classList.toggle("is-sliding", slide);
+      strip.style.transform = `translate3d(${-100 * slot}%, 0, 0)`;
+      crossfade(bars, page.bars, slide ? 240 : 0);
     }
-    if (!displayedGallery) showGallery(gallery, false);
-    else if (!sameStation) showGallery(gallery, !reduced.matches);
-    else showGallery(gallery, false);
-
-    // Each asset includes status and home bars. Show them only once,
-    // stationary over the moving content, including during a reversal.
-    stack.style.setProperty("--ab-chrome", `url("${page.image.src}")`);
-    stack.classList.toggle("has-home-indicator", page.element.dataset.screen === "references");
-    displayed?.element.setAttribute("aria-hidden", "true");
-    displayed?.element.classList.remove("is-current");
+    if (!sameStation) {
+      crossfade(stack, gallery, 460);
+      displayedGallery = gallery;
+    }
+    displayed.element.setAttribute("aria-hidden", "true");
+    displayed.element.classList.remove("is-current");
     page.element.removeAttribute("aria-hidden");
     page.element.classList.add("is-current");
     displayed = page;
@@ -224,7 +237,9 @@
 
     let current = null;
     for (const chapter of chapters) {
-      if (y >= chapter.threshold) current = chapter;
+      // Let a small reversal settle before changing the station again.
+      const margin = active === undefined ? 0 : active === chapter ? -10 : 10;
+      if (y >= chapter.threshold + margin) current = chapter;
       if (!chapter.runway) continue;
       updateStation(chapter, y);
     }

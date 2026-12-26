@@ -2520,7 +2520,7 @@ body.home.artblock .ab-topbar {
   z-index: 20;
   max-width: none;
   padding: 14px clamp(16px, 3vw, 28px);
-  background: rgba(232, 230, 221, 0.78);
+  background: rgba(232, 230, 221, 0.94);
   border-bottom: 1px solid rgba(107, 78, 56, 0.1);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
@@ -2701,23 +2701,44 @@ body.home.artblock .ab-display--md {
   content: none;
 }
 .ab-walkthrough .ab-hero h1.ab-display {
-  max-width: 12ch;
+  max-width: 12.5ch;
   font-size: clamp(2.85rem, 5.25vw, 4.75rem);
-  line-height: 1.01;
+  line-height: 1.05;
   letter-spacing: -0.05em;
-  text-wrap: initial;
 }
 html[lang="fr"] .ab-walkthrough .ab-hero h1.ab-display {
-  max-width: none;
-  font-size: clamp(2.05rem, 3.45vw, 2.9rem);
+  max-width: 15ch;
+  font-size: clamp(2.35rem, 4.6vw, 4.15rem);
   line-height: 1.08;
   letter-spacing: -0.03em;
 }
 .ab-hero .ab-display span {
   color: var(--accent);
 }
+.ab-hero .ab-display span:last-child {
+  position: relative;
+  isolation: isolate;
+  white-space: nowrap;
+}
+/* A dry brush pass: broad stroke with a broken, tapered bristle edge. */
+.ab-hero .ab-display span:last-child::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: auto -6% 0.02em -5%;
+  height: 0.36em;
+  background: var(--accent-gold);
+  transform: rotate(-3deg);
+  clip-path: polygon(0 31%, 27% 10%, 72% 4%, 94% 12%, 83% 14%, 100% 24%,
+    96% 32%, 100% 42%, 91% 45%, 99% 56%, 95% 64%, 98% 78%, 73% 69%,
+    91% 82%, 63% 75%, 28% 81%, 3% 98%, 17% 80%, 0 91%, 3% 72%, 0 68%,
+    13% 54%, 2% 59%, 4% 43%);
+}
 body.home.artblock .ab-hero-copy .ab-kicker {
   margin-bottom: 18px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.6875rem;
 }
 body.home.artblock .ab-tagline {
   margin: 24px 0 28px;
@@ -2730,22 +2751,93 @@ body.artblock a.ab-explore {
   display: inline-flex;
   align-items: center;
   gap: 18px;
-  padding: 8px 18px;
+  padding: 8px 12px 8px 22px;
   border: 1px solid var(--ab-rule);
   border-radius: 999px;
-  background: var(--accent-gold);
+  background: var(--accent-gold) linear-gradient(110deg, transparent 40%, #fff6, transparent 60%) 100% 0 / 300% 100%;
+  box-shadow: var(--btn-shadow);
   color: var(--text-primary);
   font-size: 0.9375rem;
   font-weight: 600;
 }
-body.artblock a.ab-explore:hover {
-  background: var(--bg-panel);
+body.artblock a.ab-explore:is(:hover, :focus-visible) {
+  background-position: 0 0;
   text-decoration: none;
 }
+.ab-explore span {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--text-primary);
+  color: var(--accent-gold);
+  font-size: 1.125rem;
+}
 .ab-hero-note {
-  margin: 12px 0 0;
+  margin: 16px 0 0;
   font-size: 0.8125rem;
   color: var(--text-sub);
+}
+.artblock-tour .studio-draw-canvas {
+  width: 1px; /* Sized with its bitmap on the first stroke. */
+}
+.ab-palette {
+  display: none;
+}
+@media (min-width: 761px) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .ab-palette:not([hidden]) {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    width: fit-content;
+    margin-top: clamp(20px, 4svh, 40px);
+    color: var(--accent);
+  }
+  .ab-palette span {
+    margin-right: 10px;
+    font: italic 0.9rem "Lora", Georgia, serif;
+  }
+  .ab-palette button {
+    display: grid;
+    place-items: center;
+    min-width: 36px;
+    height: 40px;
+    padding: 0;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    color: var(--text-primary);
+  }
+  .ab-palette [data-ink="sienna"] { color: var(--accent-hover); }
+  .ab-palette [data-ink="gold"] { color: var(--accent-gold); }
+  .ab-palette [data-ink]::after {
+    content: "";
+    width: 22px;
+    height: 21px;
+    background: currentColor;
+    border-radius: 58% 42% 52% 48% / 43% 53% 47% 57%;
+    box-shadow: inset 2px 3px 3px #ffffff45, inset -1px -2px 2px #0002;
+    transition: transform 220ms ease;
+  }
+  .ab-palette [data-ink]:hover::after {
+    transform: rotate(-14deg) scale(1.14);
+  }
+  .ab-palette [aria-pressed="true"]::after {
+    outline: 1px solid var(--accent);
+    outline-offset: 3px;
+  }
+  .ab-palette [data-clear] {
+    margin-left: 12px;
+    font: 500 0.8125rem "Inter", sans-serif;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .ab-palette [data-clear]:disabled {
+    opacity: 0.45;
+    cursor: default;
+    text-decoration: none;
+  }
 }
 
 .ab-device-rail {
@@ -2764,9 +2856,26 @@ body.artblock a.ab-explore:hover {
   top: var(--ab-nav);
 }
 .ab-story-device {
+  position: relative;
   width: var(--ab-device-width);
   max-width: 100%;
   pointer-events: auto;
+}
+/* Hand-inked highlights sit outside the bezel on the title screen only. */
+.ab-story-device::after {
+  content: "";
+  position: absolute;
+  left: 101%;
+  top: 4%;
+  width: 28%;
+  aspect-ratio: 1;
+  background: var(--accent-hover);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Cpath d='M17 4Q18 26 32 27Q18 28 16 48Q15 29 2 28Q16 25 17 4ZM52 34Q53 45 63 47Q52 47 51 59Q50 48 41 47Q51 45 52 34Z' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M35 9l10-8-8 11zM41 21l19-2-17 5zM23 52l2 9 8 2-8 2-2 9-2-9-8-2 8-2z'/%3E%3C/svg%3E") center / contain no-repeat;
+  opacity: 0;
+  pointer-events: none;
+}
+.ab-story-device:has([data-screen="logo"].is-current)::after {
+  opacity: 1;
 }
 body.artblock .ab-story-device .phone-mockup-body {
   display: grid;
@@ -2790,6 +2899,13 @@ body.artblock .ab-story-device .phone-mockup-body {
   overflow: hidden;
 }
 .ab-screen-stack,
+.ab-screen-bars {
+  isolation: isolate;
+}
+.ab-screen-stack,
+.ab-screen-gallery,
+.ab-screen-bars,
+.ab-screen-bars > div,
 .ab-screen {
   position: absolute;
   inset: 0;
@@ -2802,41 +2918,27 @@ body.artblock .ab-story-device .phone-mockup-body {
 .ab-screen-gallery .ab-screen {
   visibility: visible;
 }
-.ab-screen-gallery {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
+.ab-screen-gallery,
+.ab-screen-bars > div {
+  /* Add the paired opacity weights without a dark dip at the midpoint. */
+  mix-blend-mode: plus-lighter;
   opacity: 0;
-  visibility: hidden;
-  background: #111;
-}
-.ab-screen-gallery.is-held,
-.ab-screen-gallery.is-shown {
-  visibility: visible;
-}
-.ab-screen-gallery.is-held {
-  z-index: 1;
-  opacity: 1;
-}
-.ab-screen-gallery.is-shown {
-  z-index: 2;
-  opacity: 1;
-}
-.ab-screen-stack::after {
-  content: "";
-  position: absolute;
-  z-index: 4;
-  inset: 0;
-  background: var(--ab-chrome) center / cover;
-  mask-image: linear-gradient(#000 6.25%, transparent 6.4% 94.6%, #000 94.8%);
   pointer-events: none;
 }
+.ab-screen-gallery.is-shown,
+.ab-screen-bars > .is-shown {
+  opacity: 1;
+}
+.ab-screen-bars {
+  mask-image: linear-gradient(transparent 94.6%, #000 94.8%);
+}
+.ab-screen-bars > div {
+  background: center / cover;
+}
 /* The reference capture is the only one exported without a home indicator. */
-.ab-story-device .phone-mockup-screen:has(.ab-screen-stack.has-home-indicator)::after,
-.ab-story-device .phone-mockup-screen:has([data-screen="references"].is-current)::after {
+[data-capture="references"]::after {
   content: "";
   position: absolute;
-  z-index: 3;
   inset: auto 32% 0.9%;
   height: 0.5%;
   background: #050505;
@@ -2864,16 +2966,26 @@ body.artblock .ab-story-device .phone-mockup-body {
   user-select: none;
   -webkit-user-drag: none;
 }
-.ab-screen-stack::before {
+/* One status band covers the different times and battery levels
+   baked into the captures. It never participates in a swipe or fade. */
+:is(.ab-screen-stack, .ab-chapter-visual)::after {
   content: "";
   position: absolute;
-  z-index: 4;
-  top: 1.36%;
+  inset: 0 0 auto;
+  height: 6.2%;
+  background: var(--text-primary) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 52'%3E%3Cg fill='white'%3E%3Ctext x='49' y='31' font-family='Arial,sans-serif' font-size='16' font-weight='bold'%3E9:41%3C/text%3E%3Cpath d='M278 31v-4h3v4zm5 0v-7h3v7zm5 0V21h3v10zm5 0V18h3v13zM301 21q9-8 18 0l-2 2q-7-6-14 0zm3 4q6-6 12 0l-2 2q-4-4-8 0zm3 3q3-3 6 0l-3 3z'/%3E%3Crect x='325' y='19' width='22' height='11' rx='3' fill='none' stroke='white'/%3E%3Crect x='327' y='21' width='17' height='7' rx='1'/%3E%3Cpath d='M349 22q4 2 0 5z'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+  mask-image: linear-gradient(#000 78%, transparent);
+}
+:is(.ab-screen-stack, .ab-chapter-visual)::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 1%;
   left: 34%;
   width: 32%;
   height: 4.3%;
   border-radius: 999px;
-  background: #050505;
+  background: radial-gradient(circle at 85% 50%, #233051, #08090d 4%, transparent 6%), #050505;
 }
 
 .ab-walkthrough :is(a, button):focus-visible {
@@ -3020,6 +3132,9 @@ body.home.artblock .ab-lead {
   font-variant-numeric: tabular-nums;
 }
 .ab-chapter-visual {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
   margin: 0;
   width: min(190px, 100%);
 }
@@ -3030,7 +3145,6 @@ body.home.artblock .ab-lead {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 18px;
 }
 .ab-chapter-copy h2 {
   margin: 10px 0 12px;
@@ -3050,23 +3164,41 @@ body.home.artblock .ab-lead {
   color: var(--text-sub);
 }
 @media (prefers-reduced-motion: no-preference) {
+  .ab-walkthrough .ab-hero-copy {
+    animation: ab-unfold 680ms cubic-bezier(0.22, 0.75, 0.22, 1);
+  }
+  .ab-hero .ab-display span:last-child::before {
+    animation: ab-paint 620ms cubic-bezier(0.38, 0.05, 0.19, 1) 270ms backwards;
+  }
+  .ab-story-device::after {
+    transition: opacity 320ms, scale 440ms cubic-bezier(0.22, 0.75, 0.22, 1);
+    scale: 0.65;
+    transform-origin: bottom left;
+  }
+  .ab-story-device:has([data-screen="logo"].is-current)::after {
+    scale: 1;
+  }
+  body.artblock a.ab-explore {
+    transition: background-position 660ms ease, transform 260ms ease, box-shadow 260ms ease;
+  }
+  body.artblock a.ab-explore:is(:hover, :focus-visible) {
+    transform: translateY(-2px);
+  }
+  body.artblock a.ab-explore:active {
+    transform: translateY(1px);
+    box-shadow: var(--btn-shadow-muted);
+  }
+  .ab-replay span {
+    transition: transform 240ms ease;
+  }
+  .ab-replay:is(:hover, :focus-visible) span {
+    transform: translateY(-3px);
+  }
   .artblock-tour .ab-topbar::after {
     transition: opacity 240ms;
   }
-  .is-guided .ab-screen-gallery {
-    transition: opacity 520ms cubic-bezier(0.33, 0, 0.2, 1), visibility 0s linear 520ms;
-  }
-  .is-guided .ab-screen-gallery.is-held,
-  .is-guided .ab-screen-gallery.is-shown {
-    transition: opacity 520ms cubic-bezier(0.33, 0, 0.2, 1), visibility 0s;
-  }
   .is-guided .ab-slide-strip.is-sliding {
     transition: transform 490ms cubic-bezier(0.22, 0.75, 0.22, 1);
-  }
-  .is-guided .ab-screen-stack.is-sliding::after,
-  .is-guided .ab-screen-stack.is-fading::after {
-    /* Change the stationary bars once the next screen is mostly in view. */
-    transition: background-image 0s 180ms allow-discrete;
   }
   .ab-screen-picker::before {
     transition: transform 420ms cubic-bezier(0.22, 0.75, 0.22, 1),
@@ -3081,6 +3213,11 @@ body.home.artblock .ab-lead {
   /* Round each sticky edge on the scroll timeline itself. Browsers without
      view timelines get plain sticky positioning, never a delayed JS offset. */
   @supports (animation-timeline: view()) and (animation-range: contain 80px) {
+    .is-guided .ab-hero .ab-desk-prop {
+      animation: ab-drift linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 90svh;
+    }
     .is-guided .ab-station {
       view-timeline-name: --station;
       view-timeline-inset: var(--ab-stop) calc(100% - var(--ab-stop) - var(--ab-height));
@@ -3092,6 +3229,16 @@ body.home.artblock .ab-lead {
         contain calc(100% - 80px) contain calc(100% + 80px);
     }
   }
+}
+@keyframes ab-unfold {
+  from { opacity: 0.4; transform: translateY(14px); }
+}
+@keyframes ab-paint {
+  from { mask-image: linear-gradient(black, black); mask-size: 0 100%; mask-repeat: no-repeat; }
+  to { mask-image: linear-gradient(black, black); mask-size: 100% 100%; mask-repeat: no-repeat; }
+}
+@keyframes ab-drift {
+  to { translate: 0 4svh; rotate: 3deg; }
 }
 @keyframes ab-arrive {
   0% { transform: translateY(0); animation-timing-function: ease-in; }
@@ -3107,10 +3254,15 @@ body.home.artblock .ab-lead {
   html:has(.ab-walkthrough) {
     scroll-behavior: auto;
   }
+  html.ab-anim .artblock-tour .ab-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
 @media (max-width: 760px) {
   .ab-walkthrough {
-    --ab-device-width: min(32vw, 144px, max(80px, calc((100svh - 375px) / 2.168)));
+    --ab-device-width: min(44vw, 184px, max(80px, calc((100svh - 375px) / 2.168)));
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto calc(var(--ab-device-height) + 24px) auto;
     grid-template-areas: "hero" "." "practice";
@@ -3128,10 +3280,10 @@ body.home.artblock .ab-lead {
   }
   .ab-walkthrough .ab-hero h1.ab-display {
     margin-inline: auto;
-    font-size: clamp(2.35rem, 8.8vw, 4rem);
+    font-size: clamp(2.35rem, 10.75vw, 4rem);
   }
   html[lang="fr"] .ab-walkthrough .ab-hero h1.ab-display {
-    font-size: clamp(1.75rem, 7.4vw, 2.3rem);
+    font-size: clamp(2rem, 9.7vw, 3.65rem);
   }
   body.home.artblock .ab-tagline {
     margin: 16px auto 18px;
@@ -3160,10 +3312,11 @@ body.home.artblock .ab-lead {
     padding-bottom: 44px;
   }
   .is-guided .ab-chapter {
-    min-height: max(290px, 42svh);
+    padding-block: 22px;
+    min-height: max(260px, 34svh);
   }
   .is-guided .ab-practice > .ab-chapter:last-child {
-    min-height: max(300px, 51svh);
+    min-height: max(275px, 37svh);
   }
 }
 @media (max-width: 760px) and (max-height: 700px) {
@@ -3241,12 +3394,41 @@ body.home.artblock .ab-creator-prose p:nth-child(2) {
   text-align: center;
   background: rgba(247, 245, 238, 0.82);
   border: 1px solid rgba(107, 78, 56, 0.14);
-  border-radius: 28px;
+  border-radius: 4px;
   box-shadow: 0 28px 56px -36px rgba(52, 44, 26, 0.34),
     inset 0 1px 0 rgba(255, 255, 255, 0.62);
 }
+/* A strip of translucent artist's tape on the final sheet. */
+.ab-closer-card::before {
+  content: "";
+  position: absolute;
+  inset: -14px 50% auto;
+  width: min(34%, 145px);
+  height: 30px;
+  transform: translateX(-50%) rotate(-4deg);
+  background: repeating-linear-gradient(90deg, #fff2 0 1px, transparent 1px 4px),
+    color-mix(in srgb, var(--accent-gold) 60%, transparent);
+  clip-path: polygon(0 0, 100% 0, 98% 25%, 100% 33%, 98% 54%, 100% 77%, 99% 100%,
+    0 100%, 2% 73%, 0 67%, 2% 42%, 0 30%, 1% 10%);
+}
+.ab-closer-icon {
+  display: block;
+  margin: 8px auto 16px;
+  border-radius: 22%;
+  box-shadow: var(--shadow-emboss);
+  transform: rotate(-7deg);
+}
 .ab-closer-card .ab-lead {
   margin: 12px auto 0;
+}
+body.artblock a.ab-replay {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  min-height: 44px;
+  font-weight: 600;
+  color: var(--accent);
 }
 
 body.home.artblock .ab-footer {
@@ -3302,26 +3484,27 @@ body.home.artblock .ab-footer {
 }
 .ab-desk-art--hero-shavings {
   --art-width: 144px;
-  --art-right: 27%;
-  --art-top: 5%;
+  --art-right: 28%;
+  --art-top: 1%;
+  --art-height: 14%;
   --art-angle: -12deg;
 }
 .ab-desk-art--hero-stump {
   --art-width: 170px;
-  --art-right: 8%;
+  --art-right: 1%;
   --art-top: 2%;
-  --art-height: 36%;
+  --art-height: 26%;
   --art-angle: 5deg;
 }
 .ab-desk-art--pastels {
-  --art-width: 173px;
-  --art-right: 0%;
+  --art-width: 136px;
+  --art-right: -1%;
   --art-top: 36%;
   --art-angle: 7deg;
 }
 .ab-desk-art--hero-pencil {
   --art-width: 219px;
-  --art-right: 8%;
+  --art-right: 3%;
   --art-top: 67%;
   --art-height: 31%;
   --art-angle: 11deg;
@@ -3364,7 +3547,7 @@ body.home.artblock .ab-footer {
 }
 .ab-desk-art--eraser {
   --art-width: 131px;
-  --art-right: 12%;
+  --art-right: 5%;
   --art-top: 71%;
   --art-height: 25%;
   --art-angle: 8deg;
@@ -3402,9 +3585,28 @@ body.home.artblock .ab-footer {
   background-image: url("../images/ArtBlock_Paper.webp");
   mask-image: linear-gradient(#000 70svh, #000a 170svh, #0008);
 }
-@media (max-width: 1100px) {
+@media (max-width: 1320px) {
   .ab-desk-art {
-    --art-limit: 12vw;
+    --art-limit: 10vw;
+  }
+  .ab-desk-art--pastels {
+    --art-right: -4%;
+  }
+  .ab-desk-art--eraser {
+    --art-right: 1%;
+  }
+}
+@media (max-width: 1120px), (max-height: 720px) {
+  .ab-desk-art--pastels,
+  .ab-desk-art--hero-shavings,
+  .ab-desk-art--eraser {
+    display: none;
+  }
+}
+@media (max-width: 1000px) {
+  .ab-desk-art--hero-pencil,
+  .ab-desk-art--charcoal {
+    display: none;
   }
 }
 @media (max-width: 760px) {

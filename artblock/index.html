@@ -15,7 +15,8 @@
     <link rel="alternate" hreflang="x-default" href="https://www.vardarstudio.com/artblock/" />
     <link rel="icon" href="../images/ArtBlock_Icon_96.webp" type="image/webp" />
     <link rel="apple-touch-icon" href="../images/AppIcon.png" />
-    <link rel="stylesheet" href="../css/main.css?v=26" />
+    <link rel="preload" href="../Fonts/Lora-SemiBold.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="stylesheet" href="../css/main.css?v=28" />
     <script>
       (function () {
         if (/\/index\.html$/i.test(location.pathname)) {
@@ -123,6 +124,13 @@
               See how it works <span aria-hidden="true">↓</span>
             </a>
             <p class="ab-hero-note">Coming soon on iOS and Android.</p>
+            <div class="ab-palette" role="group" aria-label="Sketch on this page" hidden>
+              <span>Drag to sketch</span>
+              <button type="button" data-ink="graphite" aria-label="Graphite" aria-pressed="true"></button>
+              <button type="button" data-ink="sienna" aria-label="Burnt sienna" aria-pressed="false"></button>
+              <button type="button" data-ink="gold" aria-label="Naples yellow" aria-pressed="false"></button>
+              <button type="button" data-clear disabled>Clear</button>
+            </div>
           </div>
         </section>
         <div class="ab-device-rail">
@@ -323,13 +331,14 @@
         </div>
         <div class="ab-wrap">
           <div class="ab-closer-card">
-            <p class="ab-kicker">Art Block</p>
+            <img class="ab-closer-icon" src="../images/ArtBlock_Icon_96.webp" width="58" height="58" alt="" />
             <h2 id="ab-closer-heading" class="ab-display ab-display--md">
               Coming soon
             </h2>
             <p class="ab-lead">
               Art Block is on its way to iOS and Android.
             </p>
+            <a href="#main" class="ab-replay">Back to the top <span aria-hidden="true">↑</span></a>
           </div>
         </div>
       </section>
@@ -386,8 +395,8 @@
         });
       })();
     </script>
-    <script src="../js/artblock-tour.js?v=15" defer></script>
-    <script src="../js/interactive-surface.js?v=6" defer></script>
+    <script src="../js/artblock-tour.js?v=17" defer></script>
+    <script src="../js/interactive-surface.js?v=8" defer></script>
     <script src="../js/lang.js?v=1" defer></script>
   </body>
 </html>

@@ -25,6 +25,29 @@
   var lastX = 0;
   var lastY = 0;
   var dpr = 1;
+  var palette = document.querySelector(".ab-palette");
+  var clear = palette && palette.querySelector("[data-clear]");
+  if (palette) {
+    palette.hidden = false;
+    var inks = palette.querySelectorAll("[data-ink]");
+    function selectInk(ink) {
+      inks.forEach(function (button) {
+        button.setAttribute("aria-pressed", String(button === ink));
+      });
+      strokeStyle = getComputedStyle(ink).color;
+      applyStrokeSettings();
+    }
+    selectInk(inks[0]);
+    palette.addEventListener("click", function (event) {
+      var ink = event.target.closest("[data-ink]");
+      if (ink) selectInk(ink);
+      if (event.target === clear) {
+        canvas.width = canvas.height = 1;
+        canvas.style.width = canvas.style.height = "";
+        clear.disabled = true;
+      }
+    });
+  }
 
   function documentSize() {
     // Measure the page itself, not its overflow: the old canvas may still
@@ -47,23 +70,30 @@
   function applyStrokeSettings() {
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
-    ctx.lineWidth = 2.25;
+    ctx.lineWidth = palette ? 3 : 2.25;
     ctx.strokeStyle = strokeStyle;
   }
 
   function resizeCanvas() {
+    // Avoid allocating and copying a page-sized bitmap for visitors who
+    // are just scrolling the tour. Size it on the first pencil stroke.
+    if (clear && clear.disabled && !drawing) return;
     var size = documentSize();
     var w = size.w;
     var h = size.h;
     var previousDpr = dpr;
-    dpr = Math.min(window.devicePixelRatio || 1, 2, 4096 / Math.max(w, h, 1));
+    // A tall tour needs more than 4096 rows to keep the pencil crisp.
+    // Cap its bitmap at 12 megapixels even on large Retina displays.
+    var limit = palette ? 8192 : 4096;
+    dpr = Math.min(window.devicePixelRatio || 1, 2, limit / Math.max(w, h, 1),
+      Math.sqrt(12000000 / Math.max(w * h, 1)));
     var width = Math.max(1, Math.floor(w * dpr));
     var height = Math.max(1, Math.floor(h * dpr));
     if (canvas.width === width && canvas.height === height &&
         canvas.style.width === w + "px" && canvas.style.height === h + "px") return;
     var snapshot = null;
 
-    if (canvas.width > 0 && canvas.height > 0) {
+    if ((!clear || !clear.disabled) && canvas.width > 0 && canvas.height > 0) {
       snapshot = document.createElement("canvas");
       snapshot.width = canvas.width;
       snapshot.height = canvas.height;
@@ -99,6 +129,14 @@
     var distSq = dx * dx + dy * dy;
     if (distSq < 0.25) return;
 
+    if (clear) {
+      clear.disabled = false;
+      plotTo(x, y);
+      lastX = x;
+      lastY = y;
+      return;
+    }
+
     var dist = Math.sqrt(distSq);
     var step = 1.75;
     var steps = Math.max(1, Math.ceil(dist / step));
@@ -124,6 +162,7 @@
     if (e.button != null && e.button !== 0) return;
 
     drawing = true;
+    if (clear && clear.disabled) resizeCanvas();
     lastX = e.pageX;
     lastY = e.pageY;
     body.classList.add("studio-drawing");
@@ -143,6 +182,7 @@
 
   document.addEventListener("mouseup", endDraw);
   document.addEventListener("mouseleave", endDraw);
+  window.addEventListener("blur", endDraw);
 
   resizeCanvas();
   window.addEventListener("resize", resizeCanvas);
