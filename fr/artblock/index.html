@@ -15,7 +15,8 @@
     <link rel="alternate" hreflang="x-default" href="https://www.vardarstudio.com/artblock/" />
     <link rel="icon" href="../../images/ArtBlock_Icon_96.webp" type="image/webp" />
     <link rel="apple-touch-icon" href="../../images/AppIcon.png" />
-    <link rel="stylesheet" href="../../css/main.css?v=23" />
+    <link rel="preload" href="../../Fonts/Lora-SemiBold.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="stylesheet" href="../../css/main.css?v=28" />
     <script>
       (function () {
         if (/\/index\.html$/i.test(location.pathname)) {
@@ -113,9 +114,7 @@
           <div class="ab-hero-copy">
             <p class="ab-kicker">Un compagnon de pratique pour artistes</p>
             <h1 class="ab-display">
-              Le grand <span>art</span><br>
-              <em>demande</em> de grandes<br>
-              <span>habitudes</span>.
+              Le grand <span>art</span> <em>demande</em> de grandes <span>habitudes</span>.
             </h1>
             <p class="ab-tagline">
               Prenez le temps de dessiner. Planifiez votre semaine, restez
@@ -125,6 +124,13 @@
               Voir comment ça marche <span aria-hidden="true">↓</span>
             </a>
             <p class="ab-hero-note">Bientôt sur iOS et Android.</p>
+            <div class="ab-palette" role="group" aria-label="Dessiner sur cette page" hidden>
+              <span>Glissez pour dessiner</span>
+              <button type="button" data-ink="graphite" aria-label="Graphite" aria-pressed="true"></button>
+              <button type="button" data-ink="sienna" aria-label="Terre de Sienne brûlée" aria-pressed="false"></button>
+              <button type="button" data-ink="gold" aria-label="Jaune de Naples" aria-pressed="false"></button>
+              <button type="button" data-clear disabled>Effacer</button>
+            </div>
           </div>
         </section>
         <div class="ab-device-rail">
@@ -324,13 +330,14 @@
         </div>
         <div class="ab-wrap">
           <div class="ab-closer-card">
-            <p class="ab-kicker">Art Block</p>
+            <img class="ab-closer-icon" src="../../images/ArtBlock_Icon_96.webp" width="58" height="58" alt="" />
             <h2 id="ab-closer-heading" class="ab-display ab-display--md">
               Bientôt
             </h2>
             <p class="ab-lead">
               Art Block arrive bientôt sur iOS et Android.
             </p>
+            <a href="#main" class="ab-replay">Retour en haut <span aria-hidden="true">↑</span></a>
           </div>
         </div>
       </section>
@@ -387,8 +394,8 @@
         });
       })();
     </script>
-    <script src="../../js/artblock-tour.js?v=7" defer></script>
-    <script src="../../js/interactive-surface.js?v=6" defer></script>
+    <script src="../../js/artblock-tour.js?v=17" defer></script>
+    <script src="../../js/interactive-surface.js?v=8" defer></script>
     <script src="../../js/lang.js?v=1" defer></script>
   </body>
 </html>
